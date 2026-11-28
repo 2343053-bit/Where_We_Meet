@@ -30,6 +30,7 @@ public class RouteServiceImpl implements RouteService {
                 .uri(uri -> uri.path("/v1/directions")
                         .queryParam("origin", originLng + "," + originLat)
                         .queryParam("destination", destLng + "," + destLat)
+                        .queryParam("avoid", "ferries")             // 카페리(배) 구간 제외. (getCarRoute 와 같은 이유)
                         .queryParam("summary", true)                // 요약만 받기. (세부 도로 목록 생략)
                         .build())
                 .retrieve()                                                         // 요청을 보내고 응답을 받는다.
@@ -56,6 +57,10 @@ public class RouteServiceImpl implements RouteService {
                 .uri(uri -> uri.path("/v1/directions")
                         .queryParam("origin", originLng + "," + originLat)     // 카카오모빌리티는 "경도,위도" 순서.
                         .queryParam("destination", destLng + "," + destLat)
+                        // avoid=ferries : 카페리(배) 구간을 빼고 찾는다. 카카오는 기본으로 차를 배에 싣는 길도 자동차 경로로 주는데,
+                        //   그러면 육지 ↔ 제주 같은 경우 선이 바다 위로 그려지고 시간에 배 타는 시간까지 섞인다.
+                        //   빼면 차로만 갈 수 없는 경우 카카오가 실패 코드를 주고, 아래에서 -1 → 화면은 그 참가자만 "경로 없음".
+                        .queryParam("avoid", "ferries")
                         .build())                                                   // summary 를 안 붙이면 경로 좌표까지 전부 온다.
                 .retrieve()
                 .body(JsonNode.class);
