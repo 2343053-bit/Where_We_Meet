@@ -10,8 +10,8 @@ import com.springboot.client.KakaoLocalClient;
 import com.springboot.client.KakaoLocalClient.KakaoPlace;
 import com.springboot.domain.MeetingPoint;
 
-// 중간 지점이 바다나 산처럼 놀 곳이 없는 곳이면, 가까운 역(거점)으로 옮겨 주는 클래스.
-// "언제 옮길지, 어디로 옮길지" 판단만 하고, 카카오에 묻는 일은 KakaoLocalClient 가 한다.
+// 중간 지점이 바다나 산처럼 놀 곳이 없는 곳이면, 가까운 역 → 관리자가 등록한 주요 거점 순서로 옮겨 주는 클래스.
+// "언제 옮길지, 어디로 옮길지" 판단만 하고, 카카오에 묻는 일은 KakaoLocalClient, 거점 찾기는 LandmarkService 가 한다.
 @Service
 public class MeetingPointAdjuster {
 
@@ -33,13 +33,15 @@ public class MeetingPointAdjuster {
     private static final String CLOSED_STATION = "폐역";
 
     private final KakaoLocalClient kakaoLocalClient;
+    private final LandmarkService landmarkService;
 
-    public MeetingPointAdjuster(KakaoLocalClient kakaoLocalClient) {
+    public MeetingPointAdjuster(KakaoLocalClient kakaoLocalClient, LandmarkService landmarkService) {
         this.kakaoLocalClient = kakaoLocalClient;
+        this.landmarkService = landmarkService;
     }
-
-    // 중간 지점을 검사해서, 필요하면 거점으로 옮긴 뒤 돌려준다.
-    // 옮기지 않으면 받은 그대로 돌려준다. (adjusted = false)
+    
+    // 중간 지점을 검사해서, 필요하면 거점으로 옮긴 뒤 돌려준다. 옮기지 않으면 받은 그대로 돌려준다. (adjusted = false)
+    // 찾는 순서: 카카오 지하철역 → 카카오 기차역 → 관리자가 등록한 주요 거점(DB). 셋 다 없으면 anchorMissing.
     public MeetingPoint adjust(MeetingPoint point) {
         double lat = point.getMeetingLatitude();
         double lng = point.getMeetingLongitude();
@@ -48,15 +50,35 @@ public class MeetingPointAdjuster {
             if (!needsAdjust(lat, lng)) {                 // 놀 곳이 충분하면 그대로.
                 return point;
             }
-            findAnchor(lat, lng).ifPresentOrElse(
-                    anchor -> moveTo(point, anchor),        // 거점이 있으면 옮긴다.
-                    () -> point.setAnchorMissing(true));    // 없으면 못 찾았다고 표시한다.
         } catch (RuntimeException e) {
-            // 카카오 호출이 실패해도 제출은 되어야 하므로, 조정하지 않고 평균 좌표를 그대로 쓴다.
+            // 옮길지 판단조차 못 했으면, 멀쩡한 곳을 옮기지 않도록 평균 좌표를 그대로 쓴다.
             // 네트워크 오류(RestClientException)뿐 아니라 응답 해석 실패(NPE, 숫자 변환 오류 등)도 모두 잡는다.
-            log.warn("중간 지점 조정 실패, 평균 좌표를 그대로 사용합니다. ({}, {})", lat, lng, e);
+            log.warn("중간 지점 판단 실패, 평균 좌표를 그대로 사용합니다. ({}, {})", lat, lng, e);
+            return point;
         }
+
+        Optional<KakaoPlace> station = findStationSafely(lat, lng);
+        if (station.isPresent()) {                        // 역이 있으면 역으로.
+            KakaoPlace s = station.get();
+            moveTo(point, s.name(), s.latitude(), s.longitude());
+            return point;
+        }
+
+        // 역이 없거나 역 검색이 실패하면, 관리자가 등록한 주요 거점 중 가장 가까운 곳으로.
+        landmarkService.findNearest(lat, lng).ifPresentOrElse(
+                landmark -> moveTo(point, landmark.getName(), landmark.getLatitude(), landmark.getLongitude()),
+                () -> point.setAnchorMissing(true));      // 거점도 없으면 못 찾았다고 표시한다.
         return point;
+    }
+
+    // findAnchor 를 부르되, 카카오가 실패하면 "역 없음"으로 본다. (그러면 주요 거점으로 넘어간다)
+    private Optional<KakaoPlace> findStationSafely(double lat, double lng) {
+        try {
+            return findAnchor(lat, lng);
+        } catch (RuntimeException e) {
+            log.warn("역 검색 실패, 주요 거점에서 찾습니다. ({}, {})", lat, lng, e);
+            return Optional.empty();
+        }
     }
 
     // 옮겨야 하는 곳인지 판단한다. 바다이거나, 주변에 음식점·카페가 거의 없으면 true.
@@ -91,10 +113,10 @@ public class MeetingPointAdjuster {
     }
 
     // 중간 지점을 거점으로 옮긴다. 원래 평균 좌표(average*)는 MeetingPointService 가 이미 넣어 두었으므로 건드리지 않는다.
-    private void moveTo(MeetingPoint point, KakaoPlace anchor) {
-        point.setMeetingLatitude(anchor.latitude());
-        point.setMeetingLongitude(anchor.longitude());
+    private void moveTo(MeetingPoint point, String name, double lat, double lng) {
+        point.setMeetingLatitude(lat);
+        point.setMeetingLongitude(lng);
         point.setAdjusted(true);
-        point.setAnchorName(anchor.name());
+        point.setAnchorName(name);
     }
 }

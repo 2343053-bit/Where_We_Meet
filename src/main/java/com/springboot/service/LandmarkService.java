@@ -1,6 +1,7 @@
 package com.springboot.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.springboot.domain.Landmark;
 
@@ -17,4 +18,9 @@ public interface LandmarkService {
 
     // 거점 삭제
     void delete(Long id);
+
+    
+    // 기준 좌표에서 가장 가까운 거점. 등록된 거점이 없으면 Optional.empty(). (거리 제한 없음)
+    // MeetingPointAdjuster 가 근처에 역이 없을 때 차선책으로 쓴다.
+    Optional<Landmark> findNearest(double lat, double lng);
 }
