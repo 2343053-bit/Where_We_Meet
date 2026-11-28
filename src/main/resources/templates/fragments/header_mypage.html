@@ -8,6 +8,7 @@
         <a th:href="@{/main}" th:text="#{header.main}">홈으로</a>
         <a th:href="@{/mypage}" th:text="#{header.mypage}">마이페이지</a>
         <a th:href="@{/friends}" th:text="#{header.friends}">친구 관리</a>
+        <a th:if="${isAdmin}" th:href="@{/admin}" th:text="#{header.admin}">관리자</a>
         <a href="#" onclick="event.preventDefault(); document.getElementById('logoutForm').submit();" th:text="#{header.logout}">로그아웃</a>
     </nav>
     <form id="logoutForm" th:action="@{/logout}" method="post" hidden></form>
