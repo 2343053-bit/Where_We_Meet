@@ -27,6 +27,8 @@ public class SecurityConfig {
             .userDetailsService(userDetailsService)
             // 로그인이 필요한 곳만 막고, 나머지는 누구나 볼 수 있다.
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/admin/**")
+                .hasRole("ADMIN") // 관리자 권한이 필요한 페이지
                 .requestMatchers("/mypage/**", "/friends/**")
                 .authenticated()
                 .anyRequest()

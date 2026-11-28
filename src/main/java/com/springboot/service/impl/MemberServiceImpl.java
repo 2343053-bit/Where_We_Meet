@@ -5,10 +5,12 @@ import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -123,6 +125,13 @@ public class MemberServiceImpl implements MemberService {
         friendshipRepository.deleteAllByMemberId(id); // 외래키 참조하는 친구 관계 삭제
         memberRepository.delete(member); // DB 에서 회원 삭제
         deleteProfileImage(imagePath, id); // 사진 파일 삭제
+    }
+
+    // 관리자용: 전체 회원 목록. Sort.by("id") = 아이디 순으로 정렬해서 가져옴. (ORDER BY id)
+    @Override 
+    @Transactional(readOnly = true)
+    public List<Member> findAll() {
+        return memberRepository.findAll(Sort.by("id"));
     }
 
     // 업로드 폴더에서 그 회원의 사진 파일을 지운다. 사진이 없거나 지우지 못해도 탈퇴는 막지 않는다.

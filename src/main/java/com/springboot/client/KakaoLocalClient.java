@@ -109,6 +109,32 @@ public class KakaoLocalClient {
         return places;
     }
 
+    // 좌표 하나를 담는 그릇. (주소 -> 좌표 결과)
+    public record Coords(double latitude, double longitude) {
+    }
+
+    // 주소를 좌표로 바꾼다. 카카오가 주소를 못 찾으면 Optional.empty() 를 돌려준다. (관리자가 거점을 등록할 때 쓴다)
+    public Optional<Coords> findCoordsByAddress(String address) {
+        JsonNode json = kakaoLocalClient.get()
+                .uri(uri -> uri.path("/v2/local/search/address.json")
+                        .queryParam("query", address)       // 한글도 알아서 인코딩된다.
+                        .queryParam("size", 1)   // 제일 잘 맞는 1개만
+                        .build())
+                .retrieve()
+                .body(JsonNode.class);
+
+        // 응답 모양: { "documents": [ { "address_name": "...", "x": "129.04", "y": "35.11" } ] }
+        JsonNode documents = json.path("documents");
+        if (documents.size() == 0) { // 주소를 못 찾았다.
+            return Optional.empty();
+        }
+        JsonNode doc = documents.get(0);
+        return Optional.of(new Coords(
+                Double.parseDouble(doc.path("y").asString()), // y = 위도
+                Double.parseDouble(doc.path("x").asString())  // x = 경도
+        ));
+    }
+
     
     // 카카오 응답의 장소 하나(documents[i])를 KakaoPlace 로 바꾼다.
     // 카카오는 x, y, distance 를 숫자가 아니라 문자열("129.06")로 보내서 직접 숫자로 바꿔야 한다.

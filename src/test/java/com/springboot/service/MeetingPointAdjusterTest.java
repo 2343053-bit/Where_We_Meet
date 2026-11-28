@@ -18,6 +18,7 @@ import org.springframework.web.client.RestClientException;
 
 import com.springboot.client.KakaoLocalClient;
 import com.springboot.client.KakaoLocalClient.KakaoPlace;
+import com.springboot.domain.Landmark;
 import com.springboot.domain.MeetingPoint;
 
 // 가짜 KakaoLocalClient 로 MeetingPointAdjuster 의 판단만 검증한다. (실제 카카오 API 호출 없음)
@@ -26,6 +27,10 @@ class MeetingPointAdjusterTest {
 
     @Mock
     KakaoLocalClient client;          // 가짜 Client. 답을 우리가 정해 준다.
+
+    
+    @Mock
+    LandmarkService landmarkService;  // 가짜 거점 서비스. 답을 정하지 않으면 Optional.empty() 를 돌려준다.
 
     @InjectMocks
     MeetingPointAdjuster adjuster;    // 가짜 Client 를 넣어서 만든 진짜 Adjuster.
@@ -109,5 +114,38 @@ class MeetingPointAdjusterTest {
 
         assertThat(result.isAdjusted()).isFalse();
         assertThat(result.getMeetingLatitude()).isEqualTo(35.15);
+    }
+
+    
+    @Test
+    void 역이_없으면_등록된_주요_거점으로_옮긴다() {
+        when(client.hasAddress(anyDouble(), anyDouble())).thenReturn(false);       // 바다
+        when(client.findNearestByCategory(anyString(), anyDouble(), anyDouble(), anyInt()))
+                .thenReturn(Optional.empty());                                     // 지하철 없음
+        when(client.searchKeywordByDistance(anyString(), anyDouble(), anyDouble(), anyInt()))
+                .thenReturn(List.of());                                            // 기차역 없음
+        when(landmarkService.findNearest(anyDouble(), anyDouble()))
+                .thenReturn(Optional.of(new Landmark("제주국제공항", "제주 제주시 공항로 2", 33.5070, 126.4930)));
+
+        MeetingPoint result = adjuster.adjust(point(33.36, 126.53));               // 한라산 근처
+
+        assertThat(result.isAdjusted()).isTrue();
+        assertThat(result.getAnchorName()).isEqualTo("제주국제공항");
+        assertThat(result.getMeetingLatitude()).isEqualTo(33.5070);
+        assertThat(result.isAnchorMissing()).isFalse();
+    }
+
+    @Test
+    void 역_검색이_실패하면_주요_거점으로_옮긴다() {
+        when(client.hasAddress(anyDouble(), anyDouble())).thenReturn(false);
+        when(client.findNearestByCategory(anyString(), anyDouble(), anyDouble(), anyInt()))
+                .thenThrow(new RestClientException("카카오 장애"));                // 역 검색 중 오류
+        when(landmarkService.findNearest(anyDouble(), anyDouble()))
+                .thenReturn(Optional.of(new Landmark("제주국제공항", "제주 제주시 공항로 2", 33.5070, 126.4930)));
+
+        MeetingPoint result = adjuster.adjust(point(33.36, 126.53));
+
+        assertThat(result.isAdjusted()).isTrue();
+        assertThat(result.getAnchorName()).isEqualTo("제주국제공항");
     }
 }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:replace="~{fragments/head :: common(#{admin.members.title})}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/header_mypage :: siteHeader}"></header>
+
+    <main class="admin-page">
+        <h1 th:text="#{admin.members.title}">회원 관리</h1>
+        
+        <div class="sub-nav">
+            <a th:href="@{/admin/members}" th:text="#{admin.members.title}">회원 관리</a>
+            <a th:href="@{/admin/landmarks}" th:text="#{admin.landmarks.title}">주요 거점 관리</a>
+        </div>
+
+        <!-- errorMessage 에는 문장이 아니라 사전 키가 들어 있다. (예: admin.selfNotAllowed) -->
+        <p class="alert alert--error" th:if="${errorMessage != null}" th:text="#{${errorMessage}}"></p>
+
+        <!-- 표가 화면보다 넓으면 표만 옆으로 스크롤된다. (휴대폰) -->
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th th:text="#{admin.col.id}">아이디</th>
+                        <th th:text="#{admin.col.username}">이름</th>
+                        <th th:text="#{admin.col.nickname}">닉네임</th>
+                        <th th:text="#{admin.col.email}">이메일</th>
+                        <th th:text="#{admin.col.manage}">관리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="member : ${members}">
+                        <td th:text="${member.id}">hong123</td>
+                        <td th:text="${member.username}">홍길동</td>
+                        <td th:text="${member.nickname}">길동이</td>
+                        <td th:text="${member.email}">hong@example.com</td>
+                        <td>
+                            <!-- 나 자신은 탈퇴시킬 수 없다. (관리자가 실수로 자기를 지우는 것 방지) -->
+                            <span th:if="${member.id == currentId}" th:text="#{admin.self}">나</span>
+                            <!-- action 이 /delete 로 끝나서 base.css 의 빨간 삭제 버튼 모양이 적용된다. -->
+                            <form th:unless="${member.id == currentId}"
+                                th:action="@{/admin/members/delete}" method="post"
+                                th:data-confirm="#{admin.member.deleteConfirm}"
+                                onsubmit="return confirm(this.dataset.confirm);">
+                                <input type="hidden" name="memberId" th:value="${member.id}">
+                                <button type="submit" th:text="#{admin.member.delete}">강제 탈퇴</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+
+</html>

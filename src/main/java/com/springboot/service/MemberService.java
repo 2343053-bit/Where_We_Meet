@@ -1,5 +1,7 @@
 package com.springboot.service;
 
+import java.util.List;
+
 import org.springframework.web.multipart.MultipartFile;
 
 import com.springboot.domain.Member;
@@ -23,4 +25,7 @@ public interface MemberService {
 
     // 회원탈퇴. 회원 정보를 지우고, 올린 프로필 사진 파일도 지운다. (사진을 못 지워도 탈퇴는 진행)
     void deleteAccount(String id);
+
+    // 관리자용: 전체 회원 목록 (아이디 순)
+    List<Member> findAll();
 }
