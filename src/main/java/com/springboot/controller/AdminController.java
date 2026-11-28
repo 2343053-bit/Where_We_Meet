@@ -7,20 +7,22 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.springboot.service.LandmarkService;
 import com.springboot.service.MemberService;
 
-// 관리자 페이지. /admin//** 는 SecurityConfig 에서 ADMIN 만 들어오게 막음.
+// 관리자 페이지. /admin/** 는 SecurityConfig 에서 ADMIN 만 들어오게 막음.
 @Controller 
 @RequestMapping("/admin")
 public class AdminController {
 
     private final MemberService memberService;
+    private final LandmarkService landmarkService;
 
-    public AdminController(MemberService memberService) {
+    public AdminController(MemberService memberService, LandmarkService landmarkService) {
         this.memberService = memberService;
+        this.landmarkService = landmarkService;
     }
     
     // /admin 으로 오면 회원 관리 화면으로 보낸다. 임시임. 나중에 어드민 메인 페이지 만들것.
@@ -47,5 +49,31 @@ public class AdminController {
             memberService.deleteAccount(memberId);
         }
         return "redirect:/admin/members";
+    }
+
+    // 주요 거점 목록 + 추가 폼
+    @GetMapping("/landmarks")
+    public String landmarks(Model model) {
+        model.addAttribute("landmarks", landmarkService.findAll());
+        return "admin/landmarks";
+    }
+
+    // 거점 추가. 주소를 못 찾으면 서비스가 사전 키를 담아 예외를 던진다.
+    @PostMapping("/landmarks")
+    public String addLandmark(@RequestParam("name") String name, @RequestParam("address") String address,
+            RedirectAttributes redirectAttributes) {
+        try {
+            landmarkService.add(name, address);
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        }
+        return "redirect:/admin/landmarks";
+    }
+
+    // 거점 삭제
+    @PostMapping("/landmarks/delete")
+    public String deleteLandmark(@RequestParam("landmarkId") Long landmarkId) {
+        landmarkService.delete(landmarkId);
+        return "redirect:/admin/landmarks";
     }
 }
