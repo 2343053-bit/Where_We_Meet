@@ -1,0 +1,38 @@
+/* 관리자 페이지 전용 (templates/admin/*.html). 색은 base.css 의 변수를 쓴다. */
+
+/* base.css 는 main 폭을 560px 로 정해 두어서 표가 너무 좁다. 관리자 화면만 넓힌다.
+   :not(#layout) 까지 같이 써야 base.css 의 main:not(#layout) 규칙보다 우선한다. */
+main.admin-page:not(#layout) {
+    max-width: 960px;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-table th {
+    background: var(--color-primary-soft);
+}
+
+.admin-table form {
+    margin: 0;
+}
+
+.admin-table button {
+    padding: 4px 10px;
+    font-size: 13px;
+}
