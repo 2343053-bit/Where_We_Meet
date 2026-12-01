@@ -13,7 +13,7 @@ import org.springframework.web.client.RestClient;
 @Configuration
 public class KakaoClientConfig {
     // 연결 3초, 응답 5초를 넘기면 포기한다. (없으면 카카오가 응답하지 않을 때 화면이 무한정 멈춘다)
-    // 시간이 초과되면 RestClientException 이 나서, 중간 지점은 평균 좌표로, 경로는 "불러오지 못함" 으로 처리된다.
+    // 시간이 초과되면 RestClientException 이 나서, 중간 지점은 계산한 좌표 그대로, 경로는 "불러오지 못함" 으로 처리된다.
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(3);
     private static final Duration READ_TIMEOUT = Duration.ofSeconds(5);
 

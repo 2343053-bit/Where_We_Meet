@@ -4,7 +4,7 @@ public class MeetingPoint {
     private Double meetingLatitude; // 기존: 최종 중간지점 (조정됐으면 거점 좌표)
     private Double meetingLongitude; // 기존
     private boolean adjusted; // 추가: 조정 여부
-    private Double averageLatitude; // 추가: 원래 평균 좌표
+    private Double averageLatitude; // 옮기기 전 계산된 중간 지점 (이름은 프론트와의 약속이라 유지)
     private Double averageLongitude; // 추가
     private String anchorName; // 추가: 옮겨간 거점 이름
     private boolean anchorMissing; // 추가: 옮겨야 하는데 거점을 못 찾았는지
