@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="impl" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1,1 L13,7 L1,13 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <g id="ibox">
+      <rect width="284" height="260" rx="14" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"/>
+      <path d="M0,14 A14,14 0 0 1 14,0 L270,0 A14,14 0 0 1 284,14 L284,74 L0,74 z" fill="#D1FAE5"/>
+      <line x1="0" y1="74" x2="284" y2="74" stroke="#10B981" stroke-width="2"/>
+      <text x="142" y="28" text-anchor="middle" font-size="15" font-style="italic" fill="#047857">«interface»</text>
+    </g>
+    <g id="cbox">
+      <rect width="284" height="190" rx="14" fill="#ECFDF5" stroke="#047857" stroke-width="2.5"/>
+      <line x1="0" y1="74" x2="284" y2="74" stroke="#047857" stroke-width="1.5"/>
+      <text x="142" y="28" text-anchor="middle" font-size="15" fill="#047857">«class» @Service</text>
+      <text x="16" y="100" font-size="14" fill="#64748B">사용하는 것</text>
+    </g>
+  </defs>
+  <rect width="1600" height="760" fill="#FFFFFF"/>
+
+  <text x="50" y="62" font-size="22" font-weight="700" fill="#047857">service/</text>
+  <text x="152" y="62" font-size="20" fill="#334155">인터페이스: 무엇을 하는가 (메서드 목록만)</text>
+
+  <!-- 인터페이스 5개 -->
+  <use href="#ibox" x="50" y="90"/>
+  <use href="#ibox" x="354" y="90"/>
+  <use href="#ibox" x="658" y="90"/>
+  <use href="#ibox" x="962" y="90"/>
+  <use href="#ibox" x="1266" y="90"/>
+  <g font-family="Consolas,'Courier New',monospace" font-size="21" font-weight="700" fill="#065F46" text-anchor="middle">
+    <text x="192" y="148">MemberService</text>
+    <text x="496" y="148">FriendshipService</text>
+    <text x="800" y="148">MeetingPointService</text>
+    <text x="1104" y="148">RouteService</text>
+    <text x="1408" y="148">LandmarkService</text>
+  </g>
+  <g font-family="Consolas,'Courier New',monospace" font-size="16" fill="#1E293B">
+    <text x="70" y="194">+ signup()</text>
+    <text x="70" y="221">+ findById()</text>
+    <text x="70" y="248">+ updateProfile()</text>
+    <text x="70" y="275">+ deleteAccount()</text>
+    <text x="70" y="302">+ findAll()</text>
+
+    <text x="374" y="194">+ sendRequest()</text>
+    <text x="374" y="221">+ getReceivedRequests()</text>
+    <text x="374" y="248">+ acceptRequest()</text>
+    <text x="374" y="275">+ rejectRequest()</text>
+    <text x="374" y="302">+ deleteFriend()</text>
+    <text x="374" y="329">+ getFriends()</text>
+
+    <text x="678" y="194">+ findMeetingPoint()</text>
+
+    <text x="982" y="194">+ getCarDurationSeconds()</text>
+    <text x="982" y="221">+ getCarRoute()</text>
+
+    <text x="1286" y="194">+ findAll()</text>
+    <text x="1286" y="221">+ add()</text>
+    <text x="1286" y="248">+ delete()</text>
+    <text x="1286" y="275">+ findNearest()</text>
+  </g>
+
+  <!-- implements 화살표 -->
+  <g stroke="#334155" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#impl)">
+    <line x1="192" y1="480" x2="192" y2="352"/>
+    <line x1="496" y1="480" x2="496" y2="352"/>
+    <line x1="800" y1="480" x2="800" y2="352"/>
+    <line x1="1104" y1="480" x2="1104" y2="352"/>
+    <line x1="1408" y1="480" x2="1408" y2="352"/>
+  </g>
+  <g font-size="16" font-style="italic" fill="#334155">
+    <text x="204" y="424">implements</text>
+    <text x="508" y="424">implements</text>
+    <text x="812" y="424">implements</text>
+    <text x="1116" y="424">implements</text>
+    <text x="1420" y="424">implements</text>
+  </g>
+
+  <!-- 구현체 5개 -->
+  <use href="#cbox" x="50" y="480"/>
+  <use href="#cbox" x="354" y="480"/>
+  <use href="#cbox" x="658" y="480"/>
+  <use href="#cbox" x="962" y="480"/>
+  <use href="#cbox" x="1266" y="480"/>
+  <g font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#064E3B" text-anchor="middle">
+    <text x="192" y="538">MemberServiceImpl</text>
+    <text x="496" y="538">FriendshipServiceImpl</text>
+    <text x="800" y="538">MeetingPointServiceImpl</text>
+    <text x="1104" y="538">RouteServiceImpl</text>
+    <text x="1408" y="538">LandmarkServiceImpl</text>
+  </g>
+  <g font-family="Consolas,'Courier New',monospace" font-size="15" fill="#334155">
+    <text x="66" y="602">MemberRepository</text>
+    <text x="66" y="626">FriendshipRepository</text>
+    <text x="66" y="650">PasswordEncoder</text>
+
+    <text x="370" y="602">FriendshipRepository</text>
+    <text x="370" y="626">MemberRepository</text>
+
+    <text x="674" y="602">MeetingPointAdjuster</text>
+
+    <text x="978" y="602">kakaoMobilityClient</text>
+
+    <text x="1282" y="602">LandmarkRepository</text>
+    <text x="1282" y="626">KakaoLocalClient</text>
+  </g>
+
+  <text x="50" y="722" font-size="22" font-weight="700" fill="#047857">service/impl/</text>
+  <text x="210" y="722" font-size="20" fill="#334155">구현체: 어떻게 하는가 (실제 코드)</text>
+
+  <!-- 범례 -->
+  <line x1="1180" y1="715" x2="1250" y2="715" stroke="#334155" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#impl)"/>
+  <text x="1264" y="721" font-size="18" fill="#334155">= 인터페이스를 구현</text>
+</svg>
