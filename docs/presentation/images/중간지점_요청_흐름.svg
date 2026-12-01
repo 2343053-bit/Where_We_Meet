@@ -20,7 +20,7 @@
   <circle cx="132" cy="235" r="26" fill="#10B981"/><text x="132" y="244" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">2</text>
   <text x="182" y="224" font-size="17" font-weight="700" fill="#047857">Service</text>
   <text x="182" y="260" font-family="Consolas,'Courier New',monospace" font-size="26" font-weight="700" fill="#065F46">MeetingPointServiceImpl</text>
-  <text x="640" y="243" font-size="21" fill="#334155">참가자 좌표의 평균 = 중간 지점 계산</text>
+  <text x="640" y="243" font-size="21" fill="#334155">참가자 전원을 감싸는 가장 작은 원의 중심 = 중간 지점 계산</text>
 
   <line x1="800" y1="292" x2="800" y2="326" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
 

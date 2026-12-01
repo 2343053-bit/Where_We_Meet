@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="780" viewBox="0 0 1600 780" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="780" fill="#FFFFFF"/>
+
+  <text x="800" y="62" text-anchor="middle" font-size="34" font-weight="700" fill="#0F172A">전수 탐색 (Brute Force)</text>
+  <text x="800" y="102" text-anchor="middle" font-size="21" fill="#475569">가능한 답을 빠짐없이 전부 만들어 보고, 하나씩 재서 가장 좋은 것을 고르는 방법</text>
+
+  <!-- 1. 후보 만들기 -->
+  <rect x="60" y="140" width="440" height="230" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <circle cx="110" cy="190" r="26" fill="#3B82F6"/><text x="110" y="199" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="152" y="199" font-size="26" font-weight="700" fill="#1D4ED8">후보를 전부 만든다</text>
+  <text x="90" y="250" font-size="19" fill="#334155">답이 될 수 있는 것을 하나도 빼지 않고</text>
+  <line x1="90" y1="275" x2="470" y2="275" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="90" y="310" font-size="18" font-weight="700" fill="#1D4ED8">우리 코드</text>
+  <text x="90" y="342" font-size="18" fill="#334155">2명 쌍의 중점 + 3명 조합의 외접원 중심</text>
+
+  <line x1="504" y1="255" x2="574" y2="255" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- 2. 점수 재기 -->
+  <rect x="580" y="140" width="440" height="230" rx="18" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <circle cx="630" cy="190" r="26" fill="#8B5CF6"/><text x="630" y="199" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="672" y="199" font-size="26" font-weight="700" fill="#6D28D9">후보마다 점수를 잰다</text>
+  <text x="610" y="250" font-size="19" fill="#334155">모든 후보를 같은 기준으로 하나씩 평가</text>
+  <line x1="610" y1="275" x2="990" y2="275" stroke="#DDD6FE" stroke-width="2"/>
+  <text x="610" y="310" font-size="18" font-weight="700" fill="#6D28D9">우리 코드</text>
+  <text x="610" y="342" font-size="18" fill="#334155">그 지점에서 가장 먼 사람까지의 거리</text>
+
+  <line x1="1024" y1="255" x2="1094" y2="255" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- 3. 고르기 -->
+  <rect x="1100" y="140" width="440" height="230" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <circle cx="1150" cy="190" r="26" fill="#10B981"/><text x="1150" y="199" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="1192" y="199" font-size="26" font-weight="700" fill="#047857">가장 좋은 것을 고른다</text>
+  <text x="1130" y="250" font-size="19" fill="#334155">점수를 비교해서 최고 하나만 남김</text>
+  <line x1="1130" y1="275" x2="1510" y2="275" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="1130" y="310" font-size="18" font-weight="700" fill="#047857">우리 코드</text>
+  <text x="1130" y="342" font-size="18" fill="#334155">가장 먼 거리가 가장 짧은 후보 = 중간 지점</text>
+
+  <!-- 비유 -->
+  <rect x="60" y="410" width="1480" height="150" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="100" y="462" font-size="24" font-weight="700" fill="#0F172A">비유: 3자리 번호 자물쇠</text>
+  <text x="100" y="505" font-size="20" fill="#334155">000부터 999까지 1,000개를 전부 돌려 보면 <tspan font-weight="700" fill="#047857">반드시 열린다.</tspan></text>
+  <text x="100" y="540" font-size="20" fill="#334155">대신 자리 수가 늘어날수록 돌려 볼 번호가 급격히 많아진다. <tspan font-weight="700" fill="#B45309">(4자리 10,000개, 6자리 1,000,000개)</tspan></text>
+
+  <!-- 장점 / 단점과 우리 상황 -->
+  <rect x="60" y="600" width="720" height="150" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="95" y="648" font-size="23" font-weight="700" fill="#047857">장점</text>
+  <text x="95" y="688" font-size="19" fill="#334155">• 단순해서 이해하고 검증하기 쉽다</text>
+  <text x="95" y="722" font-size="19" fill="#334155">• 빠뜨리는 후보가 없으니 항상 정답을 찾는다</text>
+
+  <rect x="820" y="600" width="720" height="150" rx="18" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2"/>
+  <text x="855" y="648" font-size="23" font-weight="700" fill="#B45309">단점 → 우리 상황에서는 문제없음</text>
+  <text x="855" y="688" font-size="19" fill="#334155">• 후보가 많아지면 느려진다 (n명이면 약 n⁴번 계산)</text>
+  <text x="855" y="722" font-size="19" fill="#334155">• 우리는 최대 5명 → 후보 20개 × 5명 = 거리 계산 100번</text>
+</svg>

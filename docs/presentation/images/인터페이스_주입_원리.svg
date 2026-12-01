@@ -39,7 +39,7 @@
   <rect x="690" y="340" width="420" height="130" rx="16" fill="#ECFDF5" stroke="#047857" stroke-width="2.5"/>
   <text x="714" y="378" font-size="15" fill="#047857">«class» @Service</text>
   <text x="714" y="414" font-family="Consolas,'Courier New',monospace" font-size="24" font-weight="700" fill="#064E3B">MeetingPointServiceImpl</text>
-  <text x="714" y="448" font-size="16" fill="#475569">좌표 평균 계산 → MeetingPointAdjuster 호출</text>
+  <text x="714" y="448" font-size="16" fill="#475569">최소 포함 원 계산 → MeetingPointAdjuster 호출</text>
 
   <!-- Spring 주입 -->
   <path d="M688,410 C520,410 290,380 280,218" fill="none" stroke="#7C3AED" stroke-width="2.5" stroke-dasharray="4 5" marker-end="url(#inj)"/>

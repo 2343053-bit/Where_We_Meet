@@ -4,6 +4,8 @@ import com.springboot.domain.MeetingPoint;
 import com.springboot.domain.ParticipantLocation;
 import com.springboot.service.MeetingPointAdjuster;
 import com.springboot.service.MeetingPointService;
+import com.springboot.service.MinimumEnclosingCircle;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,32 +31,18 @@ public class MeetingPointServiceImpl implements MeetingPointService {
         // 참가자 수와 각 참가자의 위도 및 경도를 검증
         validateParticipants(participants);
 
-        // 참가들 인원 수를 가져옴
-        int participantCount = participants.size();
-
-        // 참가자들의 위도와 경도를 합산하여 평균을 계산
-        double latitudeSum = 0;
-        double longitudeSum = 0;
-
-        // 각 참가자의 위도와 경도를 합산
-        for (ParticipantLocation participant : participants) {
-            latitudeSum += participant.getLatitude();
-            longitudeSum += participant.getLongitude();
-        }
+        // 참가자 전원을 감싸는 가장 작은 원의 중심 = 가장 멀리 오는 사람의 거리가 가장 짧은 지점.
+        MinimumEnclosingCircle.Center center = MinimumEnclosingCircle.findCenter(participants);
 
         // MeetingPoint 객체 생성
         MeetingPoint meetingPoint = new MeetingPoint();
 
-        // 평균 위도와 경도를 계산
-        double averageLatitude = latitudeSum / participantCount;
-        double averageLongitude = longitudeSum / participantCount;
-
-        // 최종 중간 지점은 일단 평균으로 두고, 원래 평균 좌표도 따로 보관한다. (조정되면 회색 마커로 표시)
-        meetingPoint.setMeetingLatitude(averageLatitude);
-        meetingPoint.setMeetingLongitude(averageLongitude);
-        meetingPoint.setAverageLatitude(averageLatitude);
-        meetingPoint.setAverageLongitude(averageLongitude);
-
+        // 최종 중간 지점은 일단 계산한 중심으로 두고, 이 좌표도 따로 보관한다. (옮겨지면 회색 마커로 표시)
+        meetingPoint.setMeetingLatitude(center.latitude());
+        meetingPoint.setMeetingLongitude(center.longitude());
+        meetingPoint.setAverageLatitude(center.latitude());
+        meetingPoint.setAverageLongitude(center.longitude());
+        
         // 바다나 산이면 가까운 역으로 옮긴다. (MeetingPointAdjuster)
         return meetingPointAdjuster.adjust(meetingPoint);
     }

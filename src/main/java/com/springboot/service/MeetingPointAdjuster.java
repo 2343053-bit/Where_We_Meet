@@ -51,9 +51,9 @@ public class MeetingPointAdjuster {
                 return point;
             }
         } catch (RuntimeException e) {
-            // 옮길지 판단조차 못 했으면, 멀쩡한 곳을 옮기지 않도록 평균 좌표를 그대로 쓴다.
+            // 옮길지 판단조차 못 했으면, 멀쩡한 곳을 옮기지 않도록 계산한 중간 지점을 그대로 쓴다.
             // 네트워크 오류(RestClientException)뿐 아니라 응답 해석 실패(NPE, 숫자 변환 오류 등)도 모두 잡는다.
-            log.warn("중간 지점 판단 실패, 평균 좌표를 그대로 사용합니다. ({}, {})", lat, lng, e);
+            log.warn("중간 지점 판단 실패, 계산한 중간 지점을 그대로 사용합니다. ({}, {})", lat, lng, e);
             return point;
         }
 
@@ -112,7 +112,7 @@ public class MeetingPointAdjuster {
         return category.contains(TRAIN_CATEGORY) && !category.contains(CLOSED_STATION);
     }
 
-    // 중간 지점을 거점으로 옮긴다. 원래 평균 좌표(average*)는 MeetingPointService 가 이미 넣어 두었으므로 건드리지 않는다.
+    // 중간 지점을 거점으로 옮긴다. 옮기기 전 중간 지점은 MeetingPointService 가 이미 넣어 두었으므로 건드리지 않는다.
     private void moveTo(MeetingPoint point, String name, double lat, double lng) {
         point.setMeetingLatitude(lat);
         point.setMeetingLongitude(lng);
