@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <path id="star" d="M0,-16 L4.11,-5.66 L15.22,-4.94 L6.66,2.16 L9.4,12.94 L0,7 L-9.4,12.94 L-6.66,2.16 L-15.22,-4.94 L-4.11,-5.66 Z"/>
+  </defs>
+  <rect width="1600" height="820" fill="#FFFFFF"/>
+
+  <text x="800" y="60" text-anchor="middle" font-size="32" font-weight="700" fill="#0F172A">좌표 평균 vs 최소 포함 원의 중심</text>
+
+  <!-- ===== 왼쪽: 평균 ===== -->
+  <rect x="40" y="100" width="740" height="680" rx="18" fill="#FEF2F2" stroke="#EF4444" stroke-width="2.5"/>
+  <text x="70" y="148" font-size="26" font-weight="700" fill="#B91C1C">기존: 좌표 평균</text>
+  <text x="70" y="182" font-size="19" fill="#475569">사람이 몰린 쪽으로 끌려간다</text>
+
+  <line x1="170" y1="440" x2="650" y2="440" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 6"/>
+  <!-- A, B (강남) -->
+  <circle cx="170" cy="425" r="13" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="170" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">A</text>
+  <circle cx="170" cy="455" r="13" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="170" y="460" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">B</text>
+  <text x="170" y="395" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">A·B (강남)</text>
+  <!-- C (인천) -->
+  <circle cx="650" cy="440" r="13" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="650" y="445" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">C</text>
+  <text x="650" y="410" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">C (인천)</text>
+  <!-- 평균 -->
+  <circle cx="330" cy="440" r="12" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="330" y="410" text-anchor="middle" font-size="19" font-weight="700" fill="#B91C1C">평균</text>
+
+  <!-- 거리 -->
+  <g stroke-width="3">
+    <line x1="170" y1="520" x2="330" y2="520" stroke="#64748B"/>
+    <line x1="170" y1="510" x2="170" y2="530" stroke="#64748B"/>
+    <line x1="330" y1="510" x2="330" y2="530" stroke="#64748B"/>
+    <line x1="330" y1="520" x2="650" y2="520" stroke="#EF4444"/>
+    <line x1="650" y1="510" x2="650" y2="530" stroke="#EF4444"/>
+  </g>
+  <text x="250" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">10km</text>
+  <text x="490" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#DC2626">20km</text>
+
+  <text x="410" y="700" text-anchor="middle" font-size="26" font-weight="700" fill="#DC2626">가장 먼 사람(C): 20km</text>
+  <text x="410" y="738" text-anchor="middle" font-size="20" fill="#475569">A·B는 10km → C 혼자 2배를 이동</text>
+
+  <!-- ===== 오른쪽: 최소 포함 원 ===== -->
+  <rect x="820" y="100" width="740" height="680" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="850" y="148" font-size="26" font-weight="700" fill="#047857">변경: 최소 포함 원의 중심</text>
+  <text x="850" y="182" font-size="19" fill="#475569">가장 멀리 오는 사람의 거리를 가장 짧게</text>
+
+  <circle cx="1190" cy="440" r="240" fill="#D1FAE5" fill-opacity="0.6" stroke="#10B981" stroke-width="3"/>
+  <line x1="950" y1="440" x2="1430" y2="440" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="950" cy="425" r="13" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="950" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">A</text>
+  <circle cx="950" cy="455" r="13" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="950" y="460" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">B</text>
+  <text x="1010" y="395" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">A·B (강남)</text>
+  <circle cx="1430" cy="440" r="13" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="1430" y="445" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">C</text>
+  <text x="1375" y="410" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">C (인천)</text>
+  <use href="#star" x="1190" y="440" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+  <text x="1190" y="410" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">원의 중심</text>
+
+  <g stroke-width="3" stroke="#10B981">
+    <line x1="950" y1="520" x2="1430" y2="520"/>
+    <line x1="950" y1="510" x2="950" y2="530"/>
+    <line x1="1190" y1="510" x2="1190" y2="530"/>
+    <line x1="1430" y1="510" x2="1430" y2="530"/>
+  </g>
+  <text x="1070" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">15km</text>
+  <text x="1310" y="560" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">15km</text>
+
+  <text x="1190" y="720" text-anchor="middle" font-size="26" font-weight="700" fill="#047857">가장 먼 사람: 15km</text>
+  <text x="1190" y="756" text-anchor="middle" font-size="20" fill="#475569">세 사람 모두 원 안 → 최대 이동 거리 20km → 15km</text>
+</svg>
