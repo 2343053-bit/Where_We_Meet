@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1600" height="1010" fill="#FFFFFF"/>
+  <g><rect x="80" y="24" width="1440" height="150" rx="18" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="110" y="74" font-size="32" font-weight="700" fill="#0F172A">브라우저</text>
+  <text x="110" y="106" font-size="18" fill="#334155">회원 화면 (Thymeleaf)</text>
+  <text x="110" y="132" font-size="15" fill="#64748B">templates/ · js/member/</text>
+  </g>
+  <rect x="380" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="396" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">login.html</text>
+  <text x="396" y="108" font-size="15" fill="#475569">아이디 · 비밀번호 입력</text>
+  <text x="396" y="131" font-size="15" fill="#475569">로그아웃 = POST /logout</text>
+  <rect x="665" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="681" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">signup.html</text>
+  <text x="681" y="108" font-size="15" fill="#475569">가입 폼 + 주소 검색</text>
+  <text x="681" y="131" font-size="15" fill="#475569">addressSearch · signupError.js</text>
+  <rect x="950" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="966" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">mypage.html</text>
+  <text x="966" y="108" font-size="15" fill="#475569">내 정보 보기 · 회원 탈퇴</text>
+  <text x="966" y="131" font-size="15" fill="#475569">deleteAccountConfirm.js</text>
+  <rect x="1235" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="1251" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">edit_mypage.html</text>
+  <text x="1251" y="108" font-size="15" fill="#475569">정보 수정 + 프로필 사진</text>
+  <text x="1251" y="131" font-size="15" fill="#475569">profileImagePreview.js</text>
+  <path d="M512.5,176 L512.5,238" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="522.5" y="214" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /login</text>
+  <path d="M797.5,176 L797.5,238" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="807.5" y="214" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /signup</text>
+  <path d="M1082.5,176 L1082.5,238" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1092.5" y="202" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GET /mypage</text>
+  <text x="1092.5" y="222" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /mypage/delete</text>
+  <path d="M1367.5,176 L1367.5,238" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1377.5" y="202" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /mypage/edit</text>
+  <text x="1377.5" y="222" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">(사진 파일 포함)</text>
+  <g><rect x="80" y="244" width="1440" height="150" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="110" y="294" font-size="32" font-weight="700" fill="#1D4ED8">Controller</text>
+  <text x="110" y="326" font-size="18" fill="#334155">요청 받기 · 화면 고르기</text>
+  </g>
+  <rect x="380" y="274" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="396" y="303" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#4C1D95">SecurityConfig</text>
+  <text x="396" y="330" font-size="15" fill="#475569">로그인은 시큐리티가 직접 처리</text>
+  <text x="396" y="353" font-size="15" fill="#475569">성공 /main · 실패 /fail</text>
+  <rect x="665" y="274" width="835" height="90" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="681" y="303" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#1E3A8A">MemberController</text>
+  <text x="681" y="330" font-size="15" fill="#475569">processSignup · showMypage · updateMypage · DeleteAccount</text>
+  <text x="681" y="353" font-size="15" fill="#475569">/mypage/** 는 로그인해야 열림 · 탈퇴하면 바로 로그아웃</text>
+  <path d="M512.5,396 L512.5,458" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="522.5" y="432" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">loadUserByUsername</text>
+  <path d="M1082.5,396 L1082.5,458" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1092.5" y="432" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Service 만 호출</text>
+  <g><rect x="80" y="464" width="1440" height="170" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="110" y="514" font-size="32" font-weight="700" fill="#047857">Service</text>
+  <text x="110" y="546" font-size="18" fill="#334155">판단 · 처리</text>
+  <text x="110" y="572" font-size="15" fill="#64748B">인터페이스 + impl/</text>
+  </g>
+  <rect x="380" y="490" width="265" height="113" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="396" y="519" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#065F46">CustomUserDetailsService</text>
+  <text x="396" y="546" font-size="15" fill="#475569">아이디로 회원 조회</text>
+  <text x="396" y="569" font-size="15" fill="#475569">app.admin-ids 에 있으면 ADMIN</text>
+  <text x="396" y="592" font-size="15" fill="#475569">아니면 USER 권한</text>
+  <rect x="665" y="490" width="835" height="113" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="681" y="519" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">MemberService  (impl/MemberServiceImpl)</text>
+  <text x="681" y="546" font-size="15" fill="#475569">signup : 아이디·닉네임 중복 확인 → 비밀번호 암호화 → 저장</text>
+  <text x="681" y="569" font-size="15" fill="#475569">updateProfile : 정보 수정 + 사진을 업로드 폴더에 저장</text>
+  <text x="681" y="592" font-size="15" fill="#475569">deleteAccount : 친구 관계 → 회원 → 사진 파일 순서로 삭제</text>
+  <path d="M512.5,636 L512.5,698" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="522.5" y="672" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findById</text>
+  <path d="M710,636 L710,698" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="720" y="672" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">회원 저장·조회</text>
+  <path d="M915,636 L915,698" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="925" y="672" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">탈퇴 시 삭제</text>
+  <path d="M1375,636 L1375,698" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1385" y="672" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">사진 파일 쓰기·지우기</text>
+  <g><rect x="80" y="704" width="990" height="150" rx="18" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="110" y="754" font-size="32" font-weight="700" fill="#B45309">Repository</text>
+  <text x="110" y="786" font-size="18" fill="#334155">DB 저장 · 조회</text>
+  <text x="110" y="812" font-size="15" fill="#64748B">Spring Data JPA</text>
+  </g>
+  <rect x="380" y="750" width="380" height="46" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="570" y="780" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#78350F">MemberRepository</text>
+  <rect x="790" y="750" width="250" height="46" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="915" y="780" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="18" font-weight="700" fill="#78350F">FriendshipRepository</text>
+  <g><rect x="1100" y="704" width="420" height="150" rx="18" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="1130" y="754" font-size="28" font-weight="700" fill="#6D28D9">config</text>
+  <text x="1130" y="786" font-size="18" fill="#334155">파일 저장</text>
+  </g>
+  <rect x="1250" y="730" width="250" height="113" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+  <text x="1266" y="759" font-family="inherit" font-size="19" font-weight="700" fill="#4C1D95">업로드 폴더</text>
+  <text x="1266" y="786" font-size="15" fill="#475569">resource_path</text>
+  <text x="1266" y="809" font-size="15" fill="#475569">ResourceConfig 가</text>
+  <text x="1266" y="832" font-size="15" fill="#475569">/images/** 로 보여 줌</text>
+  <path d="M690,798 L690,902" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M830,798 L830,902" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M630,920 L630,978 A110,18 0 0 0 850,978 L850,920" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <ellipse cx="740" cy="920" rx="110" ry="18" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+  <text x="740" y="964" text-anchor="middle" font-size="23" font-weight="700" fill="#78350F">MySQL</text>
+  <text x="740" y="988" text-anchor="middle" font-size="13" fill="#92400E">member · friendship</text>
+  <text x="40" y="988" text-anchor="start" font-size="15" fill="#94A3B8">기능별 구조 ① 회원 (가입 · 로그인 · 마이페이지 · 탈퇴)</text>
+</svg>
