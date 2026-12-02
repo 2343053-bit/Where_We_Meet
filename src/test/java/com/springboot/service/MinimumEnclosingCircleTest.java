@@ -66,4 +66,21 @@ class MinimumEnclosingCircleTest {
         assertThat(c.latitude()).isCloseTo(37.5, within(1e-9));
         assertThat(c.longitude()).isCloseTo(127.15, within(1e-9)); // 평균이었다면 127.084
     }
+
+    
+    @Test
+    void 반지름은_가장_먼_사람까지의_거리_m_다() {
+        // 같은 경도에서 위도만 0.2도 차이 → 두 사람 사이 약 22.24km → 반지름은 그 절반 약 11.12km
+        var c = MinimumEnclosingCircle.findCenter(List.of(p(37.0, 127.0), p(37.2, 127.0)));
+
+        assertThat(c.radiusMeters()).isCloseTo(11_119.5, within(1.0));
+    }
+
+    @Test
+    void 서울과_부산이면_반지름이_30km_를_훨씬_넘는다() {
+        // 서울시청 ↔ 부산시청 직선거리 약 325km → 반지름 약 162.5km
+        var c = MinimumEnclosingCircle.findCenter(List.of(p(37.5665, 126.9780), p(35.1796, 129.0756)));
+
+        assertThat(c.radiusMeters()).isCloseTo(162_500, within(2_000.0));
+    }
 }

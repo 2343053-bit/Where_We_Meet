@@ -43,8 +43,8 @@ public class MeetingPointServiceImpl implements MeetingPointService {
         meetingPoint.setAverageLatitude(center.latitude());
         meetingPoint.setAverageLongitude(center.longitude());
         
-        // 바다나 산이면 가까운 역으로 옮긴다. (MeetingPointAdjuster)
-        return meetingPointAdjuster.adjust(meetingPoint);
+        // 계산한 지점을 만나기 좋은 곳으로 옮긴다. 반지름(가장 먼 참가자까지 거리)으로 먼 거리 만남인지 판단한다. (MeetingPointAdjuster)
+        return meetingPointAdjuster.adjust(meetingPoint, center.radiusMeters());
     }
 
     // 참가자 수와 각 참가자의 위도 및 경도를 검증하는 메서드

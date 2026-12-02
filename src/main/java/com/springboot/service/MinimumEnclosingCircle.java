@@ -13,11 +13,16 @@ import com.springboot.domain.ParticipantLocation;
 public final class MinimumEnclosingCircle {
     private static final double COLLINEAR_EPSILON = 1e-12; // 세 점이 거의 일직선이면 외접원을 만들지 않는다.
 
+    // 위도 1도의 길이(m) = 지구 반지름 6,371km × π / 180 ≈ 111.2km.
+    // 아래 계산은 "위도 1도"를 단위로 하는 평면 좌표에서 하므로, 반지름을 m로 바꿀 때 곱한다.
+    private static final double METERS_PER_DEGREE = 6_371_000 * Math.PI / 180;
+
     private MinimumEnclosingCircle() {
     }
 
-    // 계산 결과 (위도, 경도)
-    public record Center(double latitude, double longitude) {
+    // 계산 결과: 중심(위도, 경도)과 반지름(m).
+    // 반지름 = 중심에서 가장 먼 참가자까지의 직선거리. 먼 거리 만남인지 판단할 때 쓴다.
+    public record Center(double latitude, double longitude, double radiusMeters) {
     }
 
     public static Center findCenter(List<ParticipantLocation> participants) {
@@ -70,7 +75,7 @@ public final class MinimumEnclosingCircle {
         }
         
         // 5) 평면 좌표를 위도·경도로 되돌린다.
-        return new Center(originLat + best[1], originLng + best[0] / lngScale);
+        return new Center(originLat + best[1], originLng + best[0] / lngScale, bestRadius * METERS_PER_DEGREE);
     }
 
     // 세 점을 지나는 원의 중심. 세 점이 일직선이면 원이 없으므로 null.

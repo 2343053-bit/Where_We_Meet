@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="860" viewBox="0 0 1600 860" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#10B981"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="860" fill="#FFFFFF"/>
+
+  <text x="800" y="60" text-anchor="middle" font-size="32" font-weight="700" fill="#0F172A">중간 지점 조정: 어디서 만날까 (MeetingPointAdjuster)</text>
+  <text x="800" y="98" text-anchor="middle" font-size="20" fill="#475569">입력: 계산한 중간 지점 + 반지름 r (가장 먼 참가자까지 거리) · 출력: 최종으로 만날 곳</text>
+
+  <!-- 시작 -->
+  <rect x="40" y="345" width="210" height="110" rx="16" fill="#F8FAFC" stroke="#334155" stroke-width="2.5"/>
+  <text x="145" y="390" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">계산한 중간 지점</text>
+  <text x="145" y="420" text-anchor="middle" font-size="18" fill="#334155">+ 반지름 r</text>
+  <text x="145" y="444" text-anchor="middle" font-size="14" fill="#64748B">(최소 포함 원)</text>
+
+  <!-- D1: r > 30km -->
+  <rect x="310" y="345" width="210" height="110" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="415" y="395" text-anchor="middle" font-size="26" font-weight="700" fill="#92400E">r &gt; 30km ?</text>
+  <text x="415" y="425" text-anchor="middle" font-size="16" fill="#92400E">먼 거리 만남인가</text>
+
+  <!-- D2: 주요 거점 있나 -->
+  <rect x="600" y="150" width="240" height="100" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="720" y="193" text-anchor="middle" font-size="21" font-weight="700" fill="#92400E">주요 거점이 있나?</text>
+  <text x="720" y="221" text-anchor="middle" font-size="15" fill="#92400E">관리자가 등록한 대표 역 (DB)</text>
+
+  <!-- R_hub -->
+  <rect x="900" y="140" width="660" height="120" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+  <text x="1230" y="188" text-anchor="middle" font-size="23" font-weight="700" fill="#047857">중심에서 가장 가까운 주요 거점으로 이동</text>
+  <text x="1230" y="222" text-anchor="middle" font-size="17" fill="#047857">주변 확인·역 검색 없이 바로 · 예) 서울↔부산 → 김천구미역</text>
+
+  <!-- D3: 주변에 놀 곳 -->
+  <rect x="600" y="345" width="240" height="110" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="720" y="382" text-anchor="middle" font-size="21" font-weight="700" fill="#92400E">주변에 놀 곳이 있나?</text>
+  <text x="720" y="410" text-anchor="middle" font-size="15" fill="#92400E">주소가 있고(바다 아님)</text>
+  <text x="720" y="432" text-anchor="middle" font-size="15" fill="#92400E">1km 안 음식점+카페 10개 이상</text>
+
+  <!-- R_keep -->
+  <rect x="900" y="345" width="660" height="110" rx="16" fill="#F1F5F9" stroke="#64748B" stroke-width="2.5"/>
+  <text x="1230" y="392" text-anchor="middle" font-size="23" font-weight="700" fill="#334155">그대로 사용 (옮기지 않음)</text>
+  <text x="1230" y="424" text-anchor="middle" font-size="17" fill="#475569">adjusted = false · 예) 강남역 + 홍대입구 → 도심이라 그대로</text>
+
+  <!-- 역 찾기 줄 -->
+  <rect x="600" y="540" width="220" height="100" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="710" y="582" text-anchor="middle" font-size="20" font-weight="700" fill="#92400E">20km 안 지하철역</text>
+  <text x="710" y="610" text-anchor="middle" font-size="15" fill="#92400E">카카오 SW8, 가까운 순</text>
+
+  <rect x="870" y="540" width="220" height="100" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="980" y="582" text-anchor="middle" font-size="20" font-weight="700" fill="#92400E">20km 안 기차역</text>
+  <text x="980" y="610" text-anchor="middle" font-size="15" fill="#92400E">폐역·"○○역점" 가게 제외</text>
+
+  <rect x="1140" y="540" width="220" height="100" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="1250" y="582" text-anchor="middle" font-size="20" font-weight="700" fill="#92400E">주요 거점</text>
+  <text x="1250" y="610" text-anchor="middle" font-size="15" fill="#92400E">가장 가까운 곳</text>
+  <text x="1250" y="630" text-anchor="middle" font-size="14" fill="#92400E">(거리 제한 없음)</text>
+
+  <rect x="1410" y="540" width="150" height="100" rx="16" fill="#FEE2E2" stroke="#EF4444" stroke-width="2.5"/>
+  <text x="1485" y="580" text-anchor="middle" font-size="20" font-weight="700" fill="#B91C1C">못 찾음</text>
+  <text x="1485" y="606" text-anchor="middle" font-size="14" fill="#B91C1C">anchorMissing</text>
+  <text x="1485" y="626" text-anchor="middle" font-size="14" fill="#B91C1C">안내 문구</text>
+
+  <!-- 이동 결과 -->
+  <rect x="600" y="720" width="760" height="90" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+  <text x="980" y="758" text-anchor="middle" font-size="23" font-weight="700" fill="#047857">그곳으로 이동</text>
+  <text x="980" y="789" text-anchor="middle" font-size="16" fill="#047857">adjusted = true, anchorName = 그곳 이름 · 원래 계산한 지점은 회색 마커로 표시</text>
+
+  <!-- 화살표 -->
+  <g stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <line x1="250" y1="400" x2="306" y2="400"/>
+    <path d="M415,345 V200 H596"/>
+    <line x1="520" y1="400" x2="596" y2="400"/>
+    <line x1="720" y1="250" x2="720" y2="341"/>
+    <line x1="840" y1="400" x2="896" y2="400"/>
+    <line x1="720" y1="455" x2="720" y2="536"/>
+    <line x1="820" y1="590" x2="866" y2="590"/>
+    <line x1="1090" y1="590" x2="1136" y2="590"/>
+    <line x1="1360" y1="590" x2="1406" y2="590"/>
+  </g>
+  <g stroke="#10B981" stroke-width="2.5" fill="none" marker-end="url(#arrowG)">
+    <line x1="840" y1="200" x2="896" y2="200"/>
+    <line x1="710" y1="640" x2="710" y2="716"/>
+    <line x1="980" y1="640" x2="980" y2="716"/>
+    <line x1="1250" y1="640" x2="1250" y2="716"/>
+  </g>
+
+  <!-- 화살표 글자 -->
+  <g font-size="16" font-weight="700">
+    <text x="426" y="280" fill="#92400E">예</text>
+    <text x="558" y="390" text-anchor="middle" fill="#92400E">아니요</text>
+    <text x="868" y="190" text-anchor="middle" fill="#047857">있음</text>
+    <text x="732" y="302" fill="#92400E">없음</text>
+    <text x="868" y="390" text-anchor="middle" fill="#334155">있음</text>
+    <text x="732" y="502" fill="#92400E">없음</text>
+    <text x="845" y="580" text-anchor="middle" fill="#92400E">없음</text>
+    <text x="1115" y="580" text-anchor="middle" fill="#92400E">없음</text>
+    <text x="1385" y="580" text-anchor="middle" fill="#92400E">없음</text>
+    <text x="720" y="684" fill="#047857">있음</text>
+    <text x="990" y="684" fill="#047857">있음</text>
+    <text x="1260" y="684" fill="#047857">있음</text>
+  </g>
+
+  <!-- 줄 이름 -->
+  <text x="600" y="132" font-size="17" font-weight="700" fill="#B45309">먼 거리 만남 (r &gt; 30km)</text>
+  <text x="900" y="332" font-size="17" font-weight="700" fill="#334155">가까운 만남 (r ≤ 30km) 또는 등록된 거점이 없을 때 → 기존 방식</text>
+
+  <!-- 읽는 법 / 예외 -->
+  <rect x="40" y="540" width="500" height="270" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="70" y="582" font-size="20" font-weight="700" fill="#0F172A">읽는 법</text>
+  <rect x="70" y="602" width="26" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="108" y="618" font-size="17" fill="#334155">판단 (카카오·DB 에 묻기)</text>
+  <rect x="360" y="602" width="26" height="20" rx="5" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="398" y="618" font-size="17" fill="#334155">옮기기</text>
+  <rect x="70" y="636" width="26" height="20" rx="5" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="108" y="652" font-size="17" fill="#334155">그대로</text>
+  <rect x="360" y="636" width="26" height="20" rx="5" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+  <text x="398" y="652" font-size="17" fill="#334155">못 찾음</text>
+  <text x="70" y="700" font-size="18" font-weight="700" fill="#0F172A">카카오 오류가 나면</text>
+  <text x="70" y="732" font-size="16" fill="#475569">• "놀 곳이 있나?" 판단 중 → 계산한 좌표 그대로</text>
+  <text x="88" y="756" font-size="15" fill="#64748B">(바다인지 모르니 멀쩡한 곳을 옮기지 않는다)</text>
+  <text x="70" y="788" font-size="16" fill="#475569">• 역 검색 중 → 바로 "주요 거점" 단계로</text>
+</svg>
