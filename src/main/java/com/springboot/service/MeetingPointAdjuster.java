@@ -8,9 +8,11 @@ import org.springframework.stereotype.Service;
 
 import com.springboot.client.KakaoLocalClient;
 import com.springboot.client.KakaoLocalClient.KakaoPlace;
+import com.springboot.domain.Landmark;
 import com.springboot.domain.MeetingPoint;
 
-// 중간 지점이 바다나 산처럼 놀 곳이 없는 곳이면, 가까운 역 → 관리자가 등록한 주요 거점 순서로 옮겨 주는 클래스.
+// 계산한 중간 지점을 실제로 만나기 좋은 곳으로 옮겨 주는 클래스.
+// - 먼 거리 만남이면 관리자가 등록한 주요 거점(대표 역)으로, 가까운 만남이면 놀 곳이 없을 때만 가까운 역 → 주요 거점으로.
 // "언제 옮길지, 어디로 옮길지" 판단만 하고, 카카오에 묻는 일은 KakaoLocalClient, 거점 찾기는 LandmarkService 가 한다.
 @Service
 public class MeetingPointAdjuster {
@@ -32,6 +34,10 @@ public class MeetingPointAdjuster {
     private static final String TRAIN_CATEGORY = "기차,철도 > 기차역";
     private static final String CLOSED_STATION = "폐역";
 
+    
+    // 먼 거리 만남 기준: 가장 먼 참가자까지 30km 가 넘으면(서울↔수원보다 멀면) 동네 역 대신 주요 거점으로 바로 옮긴다.
+    private static final double LONG_DISTANCE_RADIUS = 30_000;
+
     private final KakaoLocalClient kakaoLocalClient;
     private final LandmarkService landmarkService;
 
@@ -41,10 +47,18 @@ public class MeetingPointAdjuster {
     }
     
     // 중간 지점을 검사해서, 필요하면 거점으로 옮긴 뒤 돌려준다. 옮기지 않으면 받은 그대로 돌려준다. (adjusted = false)
-    // 찾는 순서: 카카오 지하철역 → 카카오 기차역 → 관리자가 등록한 주요 거점(DB). 셋 다 없으면 anchorMissing.
-    public MeetingPoint adjust(MeetingPoint point) {
+    // radiusMeters : 중간 지점에서 가장 먼 참가자까지의 거리 (MinimumEnclosingCircle 의 반지름)
+    // - 먼 거리 만남(30km 초과): 주변을 확인하지 않고 주요 거점 중 가장 가까운 곳으로. (시골 읍내·시골 역 방지)
+    //   등록된 거점이 없으면 아래 방식으로 넘어간다.
+    // - 그 외: 놀 곳이 없을 때만 카카오 지하철역 → 카카오 기차역 → 주요 거점 순서로. 셋 다 없으면 anchorMissing.
+    public MeetingPoint adjust(MeetingPoint point, double radiusMeters) {
         double lat = point.getMeetingLatitude();
         double lng = point.getMeetingLongitude();
+
+        // && : 앞이 false(가까운 만남)면 뒤(거점 찾기)는 실행하지 않는다.
+        if (radiusMeters > LONG_DISTANCE_RADIUS && moveToNearestLandmark(point, lat, lng)) {
+            return point;
+        }
 
         try {
             if (!needsAdjust(lat, lng)) {                 // 놀 곳이 충분하면 그대로.
@@ -64,13 +78,19 @@ public class MeetingPointAdjuster {
             return point;
         }
 
-        // 역이 없거나 역 검색이 실패하면, 관리자가 등록한 주요 거점 중 가장 가까운 곳으로.
-        landmarkService.findNearest(lat, lng).ifPresentOrElse(
-                landmark -> moveTo(point, landmark.getName(), landmark.getLatitude(), landmark.getLongitude()),
-                () -> point.setAnchorMissing(true));      // 거점도 없으면 못 찾았다고 표시한다.
+        // 역이 없거나 역 검색이 실패하면, 주요 거점 중 가장 가까운 곳으로. 거점도 없으면 못 찾았다고 표시한다.
+        if (!moveToNearestLandmark(point, lat, lng)) {
+            point.setAnchorMissing(true);
+        }
         return point;
     }
 
+    // 주요 거점 중 가장 가까운 곳으로 옮긴다. 옮겼으면 true, 등록된 거점이 없으면 옮기지 않고 false.
+    private boolean moveToNearestLandmark(MeetingPoint point, double lat, double lng) {
+        Optional<Landmark> landmark = landmarkService.findNearest(lat, lng);
+        landmark.ifPresent(l -> moveTo(point, l.getName(), l.getLatitude(), l.getLongitude()));
+        return landmark.isPresent();
+    }
     // findAnchor 를 부르되, 카카오가 실패하면 "역 없음"으로 본다. (그러면 주요 거점으로 넘어간다)
     private Optional<KakaoPlace> findStationSafely(double lat, double lng) {
         try {
