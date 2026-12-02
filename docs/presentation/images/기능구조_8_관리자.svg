@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1600" height="1080" fill="#FFFFFF"/>
+  <g><rect x="80" y="24" width="1440" height="150" rx="18" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="110" y="74" font-size="32" font-weight="700" fill="#0F172A">브라우저</text>
+  <text x="110" y="106" font-size="18" fill="#334155">관리자 화면</text>
+  <text x="110" y="132" font-size="15" fill="#64748B">templates/admin/</text>
+  </g>
+  <rect x="380" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="396" y="81" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#0F172A">admin/members.html</text>
+  <text x="396" y="108" font-size="15" fill="#475569">회원 목록 · [강제 탈퇴]</text>
+  <text x="396" y="131" font-size="15" fill="#475569">내 줄은 버튼 대신 "나"</text>
+  <rect x="665" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="681" y="81" font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#0F172A">admin/landmarks.html</text>
+  <text x="681" y="108" font-size="15" fill="#475569">거점 목록 · 추가 · 삭제</text>
+  <text x="681" y="131" font-size="15" fill="#475569">주소 검색 (우편번호 팝업)</text>
+  <path d="M512.5,176 L512.5,288" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M797.5,176 L797.5,288" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <rect x="360" y="206" width="1160" height="50" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="8 6" opacity="0.92"/>
+  <text x="830" y="238" text-anchor="start" font-size="17" fill="#4C1D95" font-weight="700">SecurityConfig : /admin/** 는 ROLE_ADMIN 만 통과</text>
+  <text x="1508" y="196" text-anchor="end" font-size="14" fill="#64748B">ADMIN 은 로그인할 때 app.admin-ids 로 정해짐 (①)</text>
+  <g><rect x="80" y="292" width="1440" height="150" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="110" y="342" font-size="32" font-weight="700" fill="#1D4ED8">Controller</text>
+  <text x="110" y="374" font-size="18" fill="#334155">요청 받기 · 화면 고르기</text>
+  </g>
+  <rect x="380" y="318" width="550" height="90" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="396" y="347" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#1E3A8A">AdminController</text>
+  <text x="396" y="374" font-size="15" fill="#475569">members · deleteMember (나 자신은 막음)</text>
+  <text x="396" y="397" font-size="15" fill="#475569">landmarks · addLandmark · deleteLandmark</text>
+  <text x="960" y="342" text-anchor="start" font-size="14" fill="#1E3A8A" font-family="Consolas,'Courier New',monospace">GET  /admin/members</text>
+  <text x="960" y="364" text-anchor="start" font-size="14" fill="#1E3A8A" font-family="Consolas,'Courier New',monospace">POST /admin/members/delete</text>
+  <text x="960" y="386" text-anchor="start" font-size="14" fill="#1E3A8A" font-family="Consolas,'Courier New',monospace">GET · POST /admin/landmarks</text>
+  <text x="960" y="408" text-anchor="start" font-size="14" fill="#1E3A8A" font-family="Consolas,'Courier New',monospace">POST /admin/landmarks/delete</text>
+  <text x="960" y="432" text-anchor="start" font-size="14" fill="#64748B">실패 → 오류 키를 flash 로 넘겨 화면에서 번역</text>
+  <path d="M512.5,444 L512.5,506" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M797.5,444 L797.5,506" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <g><rect x="80" y="510" width="1440" height="170" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="110" y="560" font-size="32" font-weight="700" fill="#047857">Service</text>
+  <text x="110" y="592" font-size="18" fill="#334155">판단 · 처리</text>
+  <text x="110" y="618" font-size="15" fill="#64748B">인터페이스 + impl/</text>
+  </g>
+  <rect x="380" y="536" width="265" height="113" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="396" y="565" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">MemberService</text>
+  <text x="396" y="592" font-size="15" fill="#475569">findAll (아이디 순)</text>
+  <text x="396" y="615" font-size="15" fill="#475569">deleteAccount : 친구 관계</text>
+  <text x="396" y="638" font-size="15" fill="#475569">→ 회원 → 사진 파일</text>
+  <rect x="665" y="536" width="265" height="113" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="681" y="565" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">LandmarkService</text>
+  <text x="681" y="592" font-size="15" fill="#475569">add : 이름 · 주소 확인</text>
+  <text x="681" y="615" font-size="15" fill="#475569">→ 주소를 좌표로 → 저장</text>
+  <text x="681" y="638" font-size="15" fill="#475569">delete · findAll</text>
+  <g><rect x="80" y="704" width="1020" height="150" rx="18" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="110" y="754" font-size="32" font-weight="700" fill="#B45309">Repository</text>
+  <text x="110" y="786" font-size="18" fill="#334155">DB 저장 · 조회</text>
+  </g>
+  <rect x="375" y="752" width="225" height="46" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="487.5" y="782" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#78350F">MemberRepository</text>
+  <rect x="612" y="752" width="236" height="46" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="730" y="782" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#78350F">FriendshipRepository</text>
+  <rect x="860" y="752" width="225" height="46" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="972.5" y="782" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#78350F">LandmarkRepository</text>
+  <g><rect x="1130" y="704" width="390" height="150" rx="18" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="1160" y="754" font-size="28" font-weight="700" fill="#6D28D9">client</text>
+  <text x="1160" y="786" font-size="18" fill="#334155">외부 API</text>
+  </g>
+  <rect x="1270" y="774" width="230" height="67" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+  <text x="1286" y="803" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#4C1D95">KakaoLocalClient</text>
+  <text x="1286" y="830" font-size="15" fill="#475569">findCoordsByAddress</text>
+  <path d="M470,682 L470,750" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M630,682 L630,750" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M900,682 L900,750" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M932,600 L1385,600 L1385,772" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1060" y="590" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">주소 → 좌표</text>
+  <path d="M487,800 L487,870 L680,870 L680,902" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M730,800 L730,902" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M972,800 L972,870 L780,870 L780,902" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M620,920 L620,978 A110,18 0 0 0 840,978 L840,920" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <ellipse cx="730" cy="920" rx="110" ry="18" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+  <text x="730" y="964" text-anchor="middle" font-size="23" font-weight="700" fill="#78350F">MySQL</text>
+  <text x="730" y="988" text-anchor="middle" font-size="13" fill="#92400E">member · friendship · landmark</text>
+  <path d="M1385,843 L1385,900" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <rect x="1180" y="902" width="340" height="84" rx="42" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="1350" y="940" text-anchor="middle" font-size="21" font-weight="700" fill="#713F12">카카오 로컬 API</text>
+  <text x="1350" y="966" text-anchor="middle" font-size="15" fill="#713F12">주소 → 좌표 (address.json)</text>
+  <rect x="880" y="930" width="280" height="62" rx="31" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1020" y="957" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">④ 중간 지점 조정에서 사용</text>
+  <text x="1020" y="980" text-anchor="middle" font-size="14" fill="#9F1239">findNearest 가 landmark 를 읽음</text>
+  <path d="M842,962 L878,962" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <text x="40" y="1058" text-anchor="start" font-size="15" fill="#94A3B8">기능별 구조 ⑧ 관리자 (강제 탈퇴 · 주요 거점)</text>
+</svg>

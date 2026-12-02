@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1230" viewBox="0 0 1600 1230" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1600" height="1230" fill="#FFFFFF"/>
+  <g><rect x="80" y="24" width="1440" height="236" rx="18" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="110" y="74" font-size="32" font-weight="700" fill="#0F172A">브라우저</text>
+  <text x="110" y="106" font-size="18" fill="#334155">main.html 지도 화면</text>
+  <text x="110" y="132" font-size="15" fill="#64748B">js/ · api/ · map/</text>
+  </g>
+  <rect x="380" y="72" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="396" y="101" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">main.js</text>
+  <text x="396" y="128" font-size="15" fill="#475569">fetchMeetingPoint 호출</text>
+  <text x="396" y="151" font-size="15" fill="#475569">응답 오면 showResult</text>
+  <rect x="665" y="72" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="681" y="101" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">meetingPointApi.js</text>
+  <text x="681" y="128" font-size="15" fill="#475569">POST JSON + CSRF 헤더</text>
+  <text x="681" y="151" font-size="15" fill="#475569">실패면 message 로 오류</text>
+  <rect x="950" y="72" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="966" y="101" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">resultMarkers.js</text>
+  <text x="966" y="128" font-size="15" fill="#475569">★ 중간 지점 · 참가자 마커</text>
+  <text x="966" y="151" font-size="15" fill="#475569">옮겼으면 원래 지점(회색)</text>
+  <rect x="1235" y="72" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="1251" y="101" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#0F172A">#meeting-notice-*</text>
+  <text x="1251" y="128" font-size="15" fill="#475569">"○○ 기준으로 찾았어요"</text>
+  <text x="1251" y="151" font-size="15" fill="#475569">"만날 곳을 찾지 못했어요"</text>
+  <path d="M572.5,72 L572.5,50 L1082.5,50 L1082.5,70" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="932.5" y="44" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">drawResult</text>
+  <path d="M1082.5,50 L1367.5,50 L1367.5,70" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1197.5" y="44" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">showMeetingNotice</text>
+  <path d="M645,100 L663,100" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M665,135 L647,135" fill="none" stroke="#94A3B8" stroke-width="2.6" marker-end="url(#arrG)" stroke-linejoin="round"/>
+  <rect x="380" y="196" width="210" height="42" rx="21" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="485" y="223" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">③ 참가자 입력</text>
+  <path d="M485,196 L485,166" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <text x="493" y="186" text-anchor="start" font-size="13" fill="#BE123C" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">participants</text>
+  <rect x="950" y="196" width="550" height="42" rx="21" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1225" y="223" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">⑤ 주변 장소 검색으로  (searchNearbyPlaces)</text>
+  <path d="M620,166 L620,217 L948,217" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <path d="M757.5,262 L757.5,326" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="747.5" y="298" text-anchor="end" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /api/meeting-points</text>
+  <path d="M837.5,326 L837.5,262" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="847.5" y="288" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">200 MeetingPoint JSON</text>
+  <text x="847.5" y="308" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">400 { message }</text>
+  <g><rect x="80" y="330" width="1440" height="130" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="110" y="380" font-size="32" font-weight="700" fill="#1D4ED8">Controller</text>
+  <text x="110" y="412" font-size="18" fill="#334155">요청 받기 · 응답 돌려주기</text>
+  </g>
+  <rect x="380" y="350" width="520" height="90" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="396" y="379" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#1E3A8A">MeetingPointController</text>
+  <text x="396" y="406" font-size="15" fill="#475569">create(@RequestBody 참가자 목록)</text>
+  <text x="396" y="429" font-size="15" fill="#475569">잘못된 입력 → 400 (@ExceptionHandler)</text>
+  <path d="M640,462 L640,524" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="650" y="498" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findMeetingPoint</text>
+  <g><rect x="80" y="528" width="1440" height="300" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="110" y="578" font-size="32" font-weight="700" fill="#047857">Service</text>
+  <text x="110" y="610" font-size="18" fill="#334155">판단 · 계산 · 처리</text>
+  <text x="110" y="636" font-size="15" fill="#64748B">인터페이스 + impl/</text>
+  </g>
+  <rect x="380" y="554" width="500" height="113" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="396" y="583" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">MeetingPointService (impl)</text>
+  <text x="396" y="610" font-size="15" fill="#475569">validateParticipants : 2~5명 · 좌표 확인</text>
+  <text x="396" y="633" font-size="15" fill="#475569">최소 포함 원으로 중심 + 반지름(m) 구함</text>
+  <text x="396" y="656" font-size="15" fill="#475569">→ adjust(지점, 반지름) 에 넘김</text>
+  <rect x="950" y="554" width="550" height="136" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+  <text x="966" y="583" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">MeetingPointAdjuster</text>
+  <text x="966" y="610" font-size="15" fill="#475569">0) 반지름 30km 넘음 → 가장 가까운 주요 거점으로 바로</text>
+  <text x="966" y="633" font-size="15" fill="#475569">1) 주소 없음(바다) · 음식점+카페 10개 미만이면</text>
+  <text x="966" y="656" font-size="15" fill="#475569">   지하철역 → 기차역 → 주요 거점 순으로 옮김</text>
+  <text x="966" y="679" font-size="15" fill="#475569">2) 다 못 찾으면 anchorMissing = true</text>
+  <path d="M882,600 L948,600" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="892" y="590" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">adjust</text>
+  <rect x="380" y="712" width="300" height="90" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="396" y="741" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#065F46">MinimumEnclosingCircle</text>
+  <text x="396" y="768" font-size="15" fill="#475569">2명 쌍 중점 + 3명 외접원 중심</text>
+  <text x="396" y="791" font-size="15" fill="#475569">중 가장 작은 원 (전수 탐색)</text>
+  <path d="M460,669 L460,710" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="470" y="696" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findCenter</text>
+  <rect x="700" y="712" width="230" height="90" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="716" y="741" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">LandmarkService</text>
+  <text x="716" y="768" font-size="15" fill="#475569">findNearest</text>
+  <text x="716" y="791" font-size="15" fill="#475569">(하버사인 거리)</text>
+  <path d="M1000,692 L1000,760 L932,760" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1010" y="748" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findNearest</text>
+  <path d="M815,806 L815,894" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="825" y="860" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findAll</text>
+  <path d="M1300,692 L1300,894" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1310" y="860" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">카카오 조회</text>
+  <g><rect x="80" y="898" width="860" height="140" rx="18" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="110" y="948" font-size="32" font-weight="700" fill="#B45309">Repository</text>
+  <text x="110" y="980" font-size="18" fill="#334155">DB 조회</text>
+  </g>
+  <rect x="640" y="930" width="280" height="67" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="780" y="959" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#78350F">LandmarkRepository</text>
+  <text x="780" y="986" text-anchor="middle" font-size="15" fill="#475569">관리자(⑧)가 등록한 거점</text>
+  <g><rect x="970" y="898" width="550" height="140" rx="18" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="1000" y="948" font-size="28" font-weight="700" fill="#6D28D9">client</text>
+  <text x="1000" y="980" font-size="18" fill="#334155">외부 API 호출</text>
+  </g>
+  <rect x="1170" y="922" width="330" height="90" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+  <text x="1186" y="951" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#4C1D95">KakaoLocalClient</text>
+  <text x="1186" y="978" font-size="15" fill="#475569">hasAddress · countByCategory</text>
+  <text x="1186" y="1001" font-size="15" fill="#475569">findNearestByCategory · …Keyword…</text>
+  <path d="M780,1040 L780,1098" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M670,1116 L670,1174 A110,18 0 0 0 890,1174 L890,1116" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <ellipse cx="780" cy="1116" rx="110" ry="18" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+  <text x="780" y="1160" text-anchor="middle" font-size="23" font-weight="700" fill="#78350F">MySQL</text>
+  <text x="780" y="1184" text-anchor="middle" font-size="13" fill="#92400E">landmark</text>
+  <path d="M1335,1040 L1335,1098" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <rect x="1130" y="1100" width="410" height="84" rx="42" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="1335" y="1138" text-anchor="middle" font-size="21" font-weight="700" fill="#713F12">카카오 로컬 API</text>
+  <text x="1335" y="1164" text-anchor="middle" font-size="15" fill="#713F12">좌표→주소 · 카테고리 · 키워드 검색</text>
+  <text x="40" y="1208" text-anchor="start" font-size="15" fill="#94A3B8">기능별 구조 ④ 중간 지점 계산 · 조정</text>
+</svg>

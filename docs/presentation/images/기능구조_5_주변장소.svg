@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1600" height="1060" fill="#FFFFFF"/>
+  <g><rect x="80" y="24" width="1440" height="130" rx="18" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="110" y="74" font-size="32" font-weight="700" fill="#0F172A">화면</text>
+  <text x="110" y="106" font-size="18" fill="#334155">main.html 요소</text>
+  </g>
+  <rect x="380" y="52" width="230" height="67" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="396" y="81" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#0F172A">input#keyword</text>
+  <text x="396" y="108" font-size="15" fill="#475569">검색어 (비우면 "카페")</text>
+  <rect x="665" y="52" width="465" height="67" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="681" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">#map</text>
+  <text x="681" y="108" font-size="15" fill="#475569">장소 마커 · 말풍선 (클릭할 수 있음)</text>
+  <rect x="1150" y="52" width="160" height="67" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="1166" y="81" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#0F172A">#place-status</text>
+  <text x="1166" y="108" font-size="15" fill="#475569">찾는 중 · 없음</text>
+  <rect x="1325" y="52" width="175" height="67" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="1341" y="81" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#0F172A">#place-list</text>
+  <text x="1341" y="108" font-size="15" fill="#475569">장소 카드 N개</text>
+  <g><rect x="80" y="230" width="1440" height="450" rx="18" fill="#F0FDFA" stroke="#14B8A6" stroke-width="2.5"/>
+  <text x="110" y="280" font-size="32" font-weight="700" fill="#0F766E">JS 모듈</text>
+  <text x="110" y="312" font-size="18" fill="#334155">js/map · js/util</text>
+  <text x="110" y="338" font-size="15" fill="#64748B">서버 대신 카카오 SDK 를</text>
+  <text x="110" y="364" font-size="15" fill="#64748B">브라우저에서 바로 부름</text>
+  </g>
+  <rect x="380" y="300" width="230" height="113" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="396" y="329" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">main.js</text>
+  <text x="396" y="356" font-size="15" fill="#475569">showResult 마지막에</text>
+  <text x="396" y="379" font-size="15" fill="#475569">searchNearbyPlaces(…)</text>
+  <text x="396" y="402" font-size="15" fill="#475569">중간 지점 + keyword</text>
+  <rect x="665" y="290" width="465" height="182" rx="10" fill="#FFFFFF" stroke="#14B8A6" stroke-width="3"/>
+  <text x="681" y="319" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">places.js</text>
+  <text x="681" y="346" font-size="15" fill="#475569">searchNearbyPlaces : clearPlaces → ++searchId</text>
+  <text x="681" y="369" font-size="15" fill="#475569">→ ps.keywordSearch (반경 1km · 가까운 순)</text>
+  <text x="681" y="392" font-size="15" fill="#475569">placesSearchCB : 옛 검색 결과면 버림 (searchId)</text>
+  <text x="681" y="415" font-size="15" fill="#475569">OK → displayMarker × N + renderPlaceList</text>
+  <text x="681" y="438" font-size="15" fill="#0F766E" font-weight="700">selectPlace(place, marker, i)</text>
+  <text x="681" y="461" font-size="15" fill="#0F766E">  ↳ 모든 "고르기" 가 모이는 한 곳</text>
+  <rect x="1240" y="290" width="260" height="136" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="1256" y="319" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">placePanel.js</text>
+  <text x="1256" y="346" font-size="15" fill="#475569">renderPlaceList</text>
+  <text x="1256" y="369" font-size="15" fill="#475569">highlightPlaceCard</text>
+  <text x="1256" y="392" font-size="15" fill="#475569">showPlaceStatus</text>
+  <text x="1256" y="415" font-size="15" fill="#475569">#place-list 클릭 위임</text>
+  <rect x="1240" y="476" width="230" height="67" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="1256" y="505" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">clipboard.js</text>
+  <text x="1256" y="532" font-size="15" fill="#475569">공유 → 주소 복사</text>
+  <rect x="380" y="520" width="230" height="62" rx="31" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="495" y="547" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">⑥ 경로 안내</text>
+  <text x="495" y="570" text-anchor="middle" font-size="14" fill="#9F1239">showCarRoutes</text>
+  <rect x="1240" y="590" width="260" height="62" rx="31" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1370" y="617" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">⑦ 게임 후보 담기</text>
+  <text x="1370" y="640" text-anchor="middle" font-size="14" fill="#9F1239">addCandidate (🎯)</text>
+  <g><rect x="80" y="740" width="1440" height="120" rx="18" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="110" y="790" font-size="32" font-weight="700" fill="#713F12">외부</text>
+  <text x="110" y="822" font-size="18" fill="#334155">브라우저에서 직접</text>
+  </g>
+  <rect x="665" y="762" width="465" height="76" rx="38" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="897.5" y="796" text-anchor="middle" font-size="21" font-weight="700" fill="#713F12">카카오 지도 SDK · Places</text>
+  <text x="897.5" y="822" text-anchor="middle" font-size="15" fill="#713F12">kakao.maps.services.Places</text>
+  <g opacity="0.55"><rect x="80" y="900" width="1440" height="110" rx="18" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="110" y="946" font-size="32" font-weight="700" fill="#1D4ED8">서버</text>
+  <text x="110" y="978" font-size="18" fill="#334155">Controller · Service · Repository — 이 기능은 거치지 않음</text>
+  </g>
+  <path d="M495,121 L495,298" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="503" y="200" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">keyword</text>
+  <path d="M612,340 L663,340" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M760,288 L760,121" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="750" y="200" text-anchor="end" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">displayMarker</text>
+  <path d="M1000,121 L1000,288" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1010" y="190" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">마커 클릭</text>
+  <text x="1010" y="210" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">→ selectPlace</text>
+  <path d="M1132,320 L1238,320" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1142" y="310" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">목록</text>
+  <path d="M1238,420 L1132,420" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1136" y="444" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">onSelect(i)</text>
+  <path d="M1280,288 L1280,200 L1230,200 L1230,121" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1272" y="250" text-anchor="end" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">showPlaceStatus</text>
+  <path d="M1380,288 L1380,121" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1372" y="215" text-anchor="end" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">카드</text>
+  <path d="M1470,121 L1470,288" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1478" y="215" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">클릭</text>
+  <path d="M1300,446 L1300,474" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M1490,446 L1490,588" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <path d="M1238,621 L1060,621 L1060,474" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <text x="1072" y="591" text-anchor="start" font-size="14" fill="#BE123C" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[여기로 가기]</text>
+  <text x="1072" y="611" text-anchor="start" font-size="14" fill="#BE123C" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">→ selectPlace</text>
+  <path d="M700,472 L700,551 L612,551" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <path d="M820,472 L820,760" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="812" y="720" text-anchor="end" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">keywordSearch</text>
+  <path d="M960,760 L960,474" fill="none" stroke="#475569" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="968" y="720" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">placesSearchCB (콜백)</text>
+  <text x="40" y="1038" text-anchor="start" font-size="15" fill="#94A3B8">기능별 구조 ⑤ 주변 장소 검색 · 패널 (프론트 전용)</text>
+</svg>

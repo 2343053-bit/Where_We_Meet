@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1600" height="1130" fill="#FFFFFF"/>
+  <g><rect x="80" y="24" width="1440" height="130" rx="18" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="110" y="74" font-size="32" font-weight="700" fill="#0F172A">화면</text>
+  <text x="110" y="106" font-size="18" fill="#334155">main.html 요소</text>
+  </g>
+  <rect x="380" y="52" width="230" height="67" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="396" y="81" font-family="inherit" font-size="19" font-weight="700" fill="#0F172A">🎯 버튼</text>
+  <text x="396" y="108" font-size="15" fill="#475569">장소 카드 안 (#place-list)</text>
+  <rect x="665" y="52" width="300" height="67" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="681" y="81" font-family="Consolas,'Courier New',monospace" font-size="17" font-weight="700" fill="#0F172A">#game-hub-open</text>
+  <text x="681" y="108" font-size="15" fill="#475569">🎲 버튼 + 후보 개수</text>
+  <rect x="990" y="52" width="510" height="67" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="1006" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">dialog#game-hub</text>
+  <text x="1006" y="108" font-size="15" fill="#475569">게임 탭 · #game-stage · 결과창 "여기 어때?"</text>
+  <g><rect x="80" y="230" width="1440" height="570" rx="18" fill="#F0FDFA" stroke="#14B8A6" stroke-width="2.5"/>
+  <text x="110" y="280" font-size="32" font-weight="700" fill="#0F766E">JS 모듈</text>
+  <text x="110" y="312" font-size="18" fill="#334155">js/game · js/map</text>
+  <text x="110" y="338" font-size="15" fill="#64748B">게임은 이름만 받고</text>
+  <text x="110" y="364" font-size="15" fill="#64748B">번호만 돌려준다</text>
+  </g>
+  <rect x="380" y="290" width="230" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="396" y="319" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">placePanel.js</text>
+  <text x="396" y="346" font-size="15" fill="#475569">🎯 → onAddCandidate</text>
+  <text x="396" y="369" font-size="15" fill="#475569">(= addCandidate)</text>
+  <rect x="665" y="280" width="465" height="159" rx="10" fill="#FFFFFF" stroke="#14B8A6" stroke-width="3"/>
+  <text x="681" y="309" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">gameHub.js</text>
+  <text x="681" y="336" font-size="15" fill="#475569">addCandidate → added / duplicate / full (최대 8)</text>
+  <text x="681" y="359" font-size="15" fill="#475569">openGameHub → 넓으면 show() / 좁으면 showModal()</text>
+  <text x="681" y="382" font-size="15" fill="#475569">startGame → game.mount(#game-stage, names, onFinish)</text>
+  <text x="681" y="405" font-size="15" fill="#475569">finishGame(번호) → 결과창 + 색종이</text>
+  <text x="681" y="428" font-size="15" fill="#475569">playId : 늦게 온 onFinish 무시 · 닫으면 unmount</text>
+  <rect x="1240" y="290" width="260" height="136" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="1256" y="319" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">places.js</text>
+  <text x="1256" y="346" font-size="15" fill="#475569">setGameResultHandler</text>
+  <text x="1256" y="369" font-size="15" fill="#475569">  (i → selectPlace)</text>
+  <text x="1256" y="392" font-size="15" fill="#475569">새 검색 clearPlaces</text>
+  <text x="1256" y="415" font-size="15" fill="#475569">  → clearCandidates</text>
+  <rect x="665" y="500" width="465" height="90" rx="10" fill="#FFFFFF" stroke="#14B8A6" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="681" y="529" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">게임 규약  games/*.js</text>
+  <text x="681" y="556" font-size="15" fill="#475569">{ id, labelKey, minCount, maxCount,</text>
+  <text x="681" y="579" font-size="15" fill="#475569">  mount(container, names, onFinish), unmount() }</text>
+  <rect x="665" y="670" width="145" height="67" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="681" y="699" font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#134E4A">roulette.js</text>
+  <text x="681" y="726" font-size="15" fill="#475569">룰렛</text>
+  <rect x="825" y="670" width="145" height="67" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="841" y="699" font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#134E4A">lottery.js</text>
+  <text x="841" y="726" font-size="15" fill="#475569">제비 뽑기</text>
+  <rect x="985" y="670" width="145" height="67" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="1001" y="699" font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#134E4A">marble.js</text>
+  <text x="1001" y="726" font-size="15" fill="#475569">구슬 (물리)</text>
+  <line x1="737.5" y1="590" x2="737.5" y2="670" stroke="#0F766E" stroke-width="3"/>
+  <circle cx="737.5" cy="590" r="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/>
+  <circle cx="737.5" cy="670" r="6" fill="#0F766E"/>
+  <line x1="897.5" y1="590" x2="897.5" y2="670" stroke="#0F766E" stroke-width="3"/>
+  <circle cx="897.5" cy="590" r="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/>
+  <circle cx="897.5" cy="670" r="6" fill="#0F766E"/>
+  <line x1="1057.5" y1="590" x2="1057.5" y2="670" stroke="#0F766E" stroke-width="3"/>
+  <circle cx="1057.5" cy="590" r="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/>
+  <circle cx="1057.5" cy="670" r="6" fill="#0F766E"/>
+  <text x="1150" y="690" text-anchor="start" font-size="14" fill="#0F766E" font-family="Consolas,'Courier New',monospace">GAMES = [roulette, lottery, marble]</text>
+  <text x="1150" y="714" text-anchor="start" font-size="14" fill="#64748B">새 게임 = 규약대로 만들고 한 줄 추가</text>
+  <rect x="1240" y="500" width="260" height="62" rx="31" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1370" y="527" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">⑥ 경로 안내</text>
+  <text x="1370" y="550" text-anchor="middle" font-size="14" fill="#9F1239">selectPlace → 지도 이동 + 경로</text>
+  <g><rect x="80" y="840" width="1440" height="110" rx="18" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="110" y="884" font-size="32" font-weight="700" fill="#713F12">외부</text>
+  <text x="110" y="916" font-size="18" fill="#334155">CDN (main.html &lt;script&gt;)</text>
+  </g>
+  <rect x="380" y="858" width="300" height="74" rx="37" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="530" y="891" text-anchor="middle" font-size="21" font-weight="700" fill="#713F12">canvas-confetti</text>
+  <text x="530" y="917" text-anchor="middle" font-size="15" fill="#713F12">없으면 효과만 빠짐</text>
+  <rect x="900" y="858" width="300" height="74" rx="37" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="1050" y="891" text-anchor="middle" font-size="21" font-weight="700" fill="#713F12">matter.js</text>
+  <text x="1050" y="917" text-anchor="middle" font-size="15" fill="#713F12">없으면 구슬 탭만 안내</text>
+  <g opacity="0.55"><rect x="80" y="990" width="1440" height="100" rx="18" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="110" y="1032" font-size="32" font-weight="700" fill="#1D4ED8">서버</text>
+  <text x="110" y="1064" font-size="18" fill="#334155">Controller · Service · Repository — 이 기능은 거치지 않음</text>
+  </g>
+  <path d="M495,121 L495,288" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="503" y="210" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">click (위임)</text>
+  <path d="M612,330 L663,330" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M720,121 L720,278" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="728" y="175" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">openGameHub</text>
+  <path d="M900,278 L900,121" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="892" y="250" text-anchor="end" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">개수 표시</text>
+  <path d="M1020,278 L1020,121" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1012" y="200" text-anchor="end" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">그리기</text>
+  <text x="1012" y="220" text-anchor="end" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">결과창</text>
+  <path d="M1100,121 L1100,278" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1108" y="200" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">탭 바꾸기 · 다시 하기</text>
+  <text x="1108" y="220" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">닫기 → stopGame</text>
+  <path d="M1132,320 L1238,320" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1140" y="310" text-anchor="start" font-size="13" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">여기로 가기</text>
+  <path d="M1238,400 L1132,400" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1144" y="424" text-anchor="start" font-size="13" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">새 검색</text>
+  <path d="M800,441 L800,498" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="808" y="476" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">names (이름만)</text>
+  <path d="M1000,498 L1000,441" fill="none" stroke="#475569" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1008" y="476" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">onFinish(번호만)</text>
+  <path d="M1370,428 L1370,498" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <path d="M663,410 L530,410 L530,856" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="538" y="620" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">색종이</text>
+  <path d="M1057.5,739 L1057.5,856" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1065.5" y="770" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">물리 엔진</text>
+  <text x="40" y="1108" text-anchor="start" font-size="15" fill="#94A3B8">기능별 구조 ⑦ 게임으로 장소 정하기 (프론트 전용)</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1600" height="1010" fill="#FFFFFF"/>
+  <g><rect x="80" y="24" width="1440" height="150" rx="18" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="110" y="74" font-size="32" font-weight="700" fill="#0F172A">브라우저</text>
+  <text x="110" y="106" font-size="18" fill="#334155">친구 화면 (Thymeleaf)</text>
+  <text x="110" y="132" font-size="15" fill="#64748B">templates/friends/</text>
+  </g>
+  <rect x="380" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="396" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">friendList.html</text>
+  <text x="396" y="108" font-size="15" fill="#475569">친구 목록</text>
+  <text x="396" y="131" font-size="15" fill="#475569">[삭제] 버튼</text>
+  <rect x="665" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="681" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">sendRequest.html</text>
+  <text x="681" y="108" font-size="15" fill="#475569">친구 아이디 입력</text>
+  <text x="681" y="131" font-size="15" fill="#475569">[요청 보내기]</text>
+  <rect x="950" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="966" y="81" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#0F172A">receivedRequestList.html</text>
+  <text x="966" y="108" font-size="15" fill="#475569">나에게 온 요청 목록</text>
+  <text x="966" y="131" font-size="15" fill="#475569">[수락] · [거절]</text>
+  <rect x="1235" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="1251" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#4C1D95">SecurityConfig</text>
+  <text x="1251" y="108" font-size="15" fill="#475569">/friends/** 는</text>
+  <text x="1251" y="131" font-size="15" fill="#475569">로그인해야 열림</text>
+  <path d="M512.5,176 L512.5,238" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="522.5" y="202" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GET /friends</text>
+  <text x="522.5" y="222" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /friends/delete</text>
+  <path d="M797.5,176 L797.5,238" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="807.5" y="202" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GET · POST</text>
+  <text x="807.5" y="222" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">/friends/requests/new</text>
+  <path d="M1082.5,176 L1082.5,238" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1092.5" y="202" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GET /friends/requests/received</text>
+  <text x="1092.5" y="222" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /friends/accept · /reject</text>
+  <g><rect x="80" y="244" width="1440" height="150" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="110" y="294" font-size="32" font-weight="700" fill="#1D4ED8">Controller</text>
+  <text x="110" y="326" font-size="18" fill="#334155">요청 받기 · 화면 고르기</text>
+  </g>
+  <rect x="380" y="274" width="835" height="90" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="396" y="303" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#1E3A8A">FriendshipController</text>
+  <text x="396" y="330" font-size="15" fill="#475569">showFriendList · deleteFriend · sendRequestForm · sendRequest</text>
+  <text x="396" y="353" font-size="15" fill="#475569">receivedRequestList · acceptRequest · rejectRequest  (실패 → 오류 키를 flash 로 화면에)</text>
+  <path d="M797.5,396 L797.5,458" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="807.5" y="432" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Service 만 호출</text>
+  <g><rect x="80" y="464" width="1440" height="170" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="110" y="514" font-size="32" font-weight="700" fill="#047857">Service</text>
+  <text x="110" y="546" font-size="18" fill="#334155">판단 · 처리</text>
+  <text x="110" y="572" font-size="15" fill="#64748B">인터페이스 + impl/</text>
+  </g>
+  <rect x="380" y="490" width="760" height="113" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="396" y="519" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">FriendshipService  (impl/FriendshipServiceImpl)</text>
+  <text x="396" y="546" font-size="15" fill="#475569">sendRequest : 빈칸 · 나 자신 · 이미 친구 · 이미 요청 중이면 거절 → 아니면 "대기" 로 저장</text>
+  <text x="396" y="569" font-size="15" fill="#475569">acceptRequest : accepted = true   ·   rejectRequest / deleteFriend : 관계 삭제</text>
+  <text x="396" y="592" font-size="15" fill="#475569">getFriends : 내가 보낸 것 + 받은 것 중 수락된 관계를 합쳐 친구 목록</text>
+  <rect x="1225" y="522" width="270" height="62" rx="31" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1360" y="549" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">③ 참가자 입력</text>
+  <text x="1360" y="572" text-anchor="middle" font-size="14" fill="#9F1239">main 의 친구 선택칸</text>
+  <path d="M1142,553 L1223,553" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <text x="1152" y="541" text-anchor="start" font-size="14" fill="#BE123C" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">getFriends</text>
+  <path d="M520,636 L520,698" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="530" y="672" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">관계 저장 · 조회 · 삭제</text>
+  <path d="M880,636 L880,698" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="890" y="672" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">상대 회원이 있는지</text>
+  <g><rect x="80" y="704" width="1050" height="150" rx="18" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="110" y="754" font-size="32" font-weight="700" fill="#B45309">Repository</text>
+  <text x="110" y="786" font-size="18" fill="#334155">DB 저장 · 조회</text>
+  <text x="110" y="812" font-size="15" fill="#64748B">Spring Data JPA</text>
+  </g>
+  <rect x="380" y="752" width="340" height="67" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="550" y="781" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#78350F">FriendshipRepository</text>
+  <text x="550" y="808" text-anchor="middle" font-size="15" fill="#475569">요청 · 친구 관계 (accepted)</text>
+  <rect x="760" y="752" width="340" height="67" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="930" y="781" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#78350F">MemberRepository</text>
+  <text x="930" y="808" text-anchor="middle" font-size="15" fill="#475569">요청 보낸 사람 · 받는 사람</text>
+  <g opacity="0.55"><rect x="1160" y="704" width="360" height="150" rx="18" fill="#F8FAFC" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="1190" y="754" font-size="26" font-weight="700" fill="#6D28D9">client · config</text>
+  <text x="1190" y="786" font-size="18" fill="#334155">외부 API 안 씀</text>
+  </g>
+  <path d="M690,845 L690,902" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M790,845 L790,902" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M630,920 L630,978 A110,18 0 0 0 850,978 L850,920" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <ellipse cx="740" cy="920" rx="110" ry="18" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+  <text x="740" y="964" text-anchor="middle" font-size="23" font-weight="700" fill="#78350F">MySQL</text>
+  <text x="740" y="988" text-anchor="middle" font-size="13" fill="#92400E">friendship → member</text>
+  <text x="40" y="988" text-anchor="start" font-size="15" fill="#94A3B8">기능별 구조 ② 친구 (요청 · 수락 · 거절 · 삭제)</text>
+</svg>

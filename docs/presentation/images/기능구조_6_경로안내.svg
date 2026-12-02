@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1030" viewBox="0 0 1600 1030" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1600" height="1030" fill="#FFFFFF"/>
+  <g><rect x="80" y="24" width="1440" height="200" rx="18" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="110" y="74" font-size="32" font-weight="700" fill="#0F172A">브라우저</text>
+  <text x="110" y="106" font-size="18" fill="#334155">main.html 지도</text>
+  <text x="110" y="132" font-size="15" fill="#64748B">js/map/ · js/api/</text>
+  </g>
+  <rect x="380" y="96" width="265" height="62" rx="31" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="512.5" y="123" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">⑤ · ⑦ 에서 장소 선택</text>
+  <text x="512.5" y="146" text-anchor="middle" font-size="14" fill="#9F1239">selectPlace(place)</text>
+  <rect x="665" y="74" width="265" height="113" rx="10" fill="#FFFFFF" stroke="#14B8A6" stroke-width="3"/>
+  <text x="681" y="103" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">carRoutes.js</text>
+  <text x="681" y="130" font-size="15" fill="#475569">참가자마다 경로 요청</text>
+  <text x="681" y="153" font-size="15" fill="#475569">(Promise.all)</text>
+  <text x="681" y="176" font-size="15" fill="#475569">그사이 다른 장소 → 버림</text>
+  <rect x="950" y="74" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="966" y="103" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">routeApi.js</text>
+  <text x="966" y="130" font-size="15" fill="#475569">fetchCarRoute(출발, 도착)</text>
+  <text x="966" y="153" font-size="15" fill="#475569">→ { seconds, path }</text>
+  <rect x="1235" y="74" width="265" height="113" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="1251" y="103" font-family="inherit" font-size="19" font-weight="700" fill="#0F172A">#map · 말풍선</text>
+  <text x="1251" y="130" font-size="15" fill="#475569">참가자별 색 Polyline</text>
+  <text x="1251" y="153" font-size="15" fill="#475569">"이름: 승용차 N분"</text>
+  <text x="1251" y="176" font-size="15" fill="#475569">못 가면 "경로 없음"</text>
+  <path d="M647,127 L663,127" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <path d="M932,114 L948,114" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M948,154 L932,154" fill="none" stroke="#94A3B8" stroke-width="2.6" marker-end="url(#arrG)" stroke-linejoin="round"/>
+  <path d="M797.5,74 L797.5,54 L1367.5,54 L1367.5,72" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1197.5" y="48" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">선 · 시간 그리기</text>
+  <path d="M1042.5,226 L1042.5,290" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1032.5" y="254" text-anchor="end" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GET /api/route/car/path</text>
+  <path d="M1122.5,290 L1122.5,226" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1132.5" y="264" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{ seconds, path }</text>
+  <text x="1032.5" y="276" text-anchor="end" font-size="13" fill="#64748B">(출발 · 도착 위경도)</text>
+  <g><rect x="80" y="294" width="1440" height="140" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="110" y="344" font-size="32" font-weight="700" fill="#1D4ED8">Controller</text>
+  <text x="110" y="376" font-size="18" fill="#334155">요청 받기 · 응답 돌려주기</text>
+  </g>
+  <rect x="950" y="318" width="550" height="90" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="966" y="347" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#1E3A8A">RouteController</text>
+  <text x="966" y="374" font-size="15" fill="#475569">getCarRoute : /car/path → 경로 + 시간</text>
+  <text x="966" y="397" font-size="15" fill="#475569">getCarDuration : /car → 시간만</text>
+  <path d="M1225,436 L1225,498" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1235" y="472" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Service 만 호출</text>
+  <g><rect x="80" y="502" width="1440" height="170" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="110" y="552" font-size="32" font-weight="700" fill="#047857">Service</text>
+  <text x="110" y="584" font-size="18" fill="#334155">판단 · 처리</text>
+  <text x="110" y="610" font-size="15" fill="#64748B">인터페이스 + impl/</text>
+  </g>
+  <rect x="950" y="526" width="550" height="113" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="966" y="555" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">RouteService (impl)</text>
+  <text x="966" y="582" font-size="15" fill="#475569">avoid=ferries : 배 구간 빼고 찾기</text>
+  <text x="966" y="605" font-size="15" fill="#475569">실패 → { seconds: -1, path: [] }</text>
+  <text x="966" y="628" font-size="15" fill="#475569">vertexes → [[위도, 경도], ...]</text>
+  <path d="M1225,674 L1225,736" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1235" y="710" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">외부 데이터가 필요할 때</text>
+  <g opacity="0.55"><rect x="80" y="740" width="820" height="140" rx="18" fill="#F8FAFC" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="110" y="790" font-size="32" font-weight="700" fill="#B45309">Repository</text>
+  <text x="110" y="822" font-size="18" fill="#334155">이 기능은 DB 를 쓰지 않음</text>
+  </g>
+  <g><rect x="930" y="740" width="590" height="140" rx="18" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="960" y="790" font-size="26" font-weight="700" fill="#6D28D9">client · config</text>
+  <text x="960" y="822" font-size="18" fill="#334155">외부 API 호출</text>
+  </g>
+  <rect x="1175" y="764" width="325" height="90" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+  <text x="1191" y="793" font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#4C1D95">kakaoMobilityRestClient</text>
+  <text x="1191" y="820" font-size="15" fill="#475569">KakaoClientConfig 의 @Bean</text>
+  <text x="1191" y="843" font-size="15" fill="#475569">REST API 키를 헤더에 붙임</text>
+  <path d="M1337.5,882 L1337.5,924" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <rect x="1080" y="926" width="440" height="84" rx="42" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="1300" y="964" text-anchor="middle" font-size="21" font-weight="700" fill="#713F12">카카오 모빌리티</text>
+  <text x="1300" y="990" text-anchor="middle" font-size="15" fill="#713F12">/v1/directions (자동차 길찾기)</text>
+  <text x="40" y="1008" text-anchor="start" font-size="15" fill="#94A3B8">기능별 구조 ⑥ 경로 안내 (자동차)</text>
+</svg>

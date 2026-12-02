@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E11D48"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1600" height="1080" fill="#FFFFFF"/>
+  <g><rect x="80" y="24" width="1440" height="300" rx="18" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="110" y="74" font-size="32" font-weight="700" fill="#0F172A">브라우저</text>
+  <text x="110" y="106" font-size="18" fill="#334155">main.html 참가자 칸</text>
+  <text x="110" y="132" font-size="15" fill="#64748B">js/participants/ · api/</text>
+  </g>
+  <rect x="380" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="396" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">participantList.js</text>
+  <text x="396" y="108" font-size="15" fill="#475569">[+] / [-] 버튼</text>
+  <text x="396" y="131" font-size="15" fill="#475569">칸을 2~5개로 늘리고 줄임</text>
+  <rect x="665" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="681" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">friendSelect.js</text>
+  <text x="681" y="108" font-size="15" fill="#475569">친구 고르면 이름·주소 채움</text>
+  <text x="681" y="131" font-size="15" fill="#475569">같은 친구는 두 번 못 고름</text>
+  <rect x="950" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="966" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">addressSearch.js</text>
+  <text x="966" y="108" font-size="15" fill="#475569">[주소 검색] → 우편번호 팝업</text>
+  <text x="966" y="131" font-size="15" fill="#475569">고른 도로명 주소를 칸에</text>
+  <rect x="1235" y="52" width="265" height="90" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="1251" y="81" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#134E4A">submit.js</text>
+  <text x="1251" y="108" font-size="15" fill="#475569">[제출] → 주소를 좌표로</text>
+  <text x="1251" y="131" font-size="15" fill="#475569">(api/geocoder.js) 실패면 멈춤</text>
+  <rect x="380" y="208" width="550" height="90" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="396" y="237" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#0F172A">main.html  #participants</text>
+  <text x="396" y="264" font-size="15" fill="#475569">참가자 칸(fieldset) 2~5개 : 이름 · 주소</text>
+  <text x="396" y="287" font-size="15" fill="#475569">2번째 칸부터 친구 선택칸 (로그인 + 친구 있을 때)</text>
+  <rect x="950" y="208" width="265" height="90" rx="45" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="1082.5" y="249" text-anchor="middle" font-size="21" font-weight="700" fill="#713F12">다음 우편번호</text>
+  <text x="1082.5" y="275" text-anchor="middle" font-size="15" fill="#713F12">주소 검색 팝업</text>
+  <rect x="1235" y="208" width="230" height="90" rx="45" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+  <text x="1350" y="249" text-anchor="middle" font-size="21" font-weight="700" fill="#713F12">카카오 Geocoder</text>
+  <text x="1350" y="275" text-anchor="middle" font-size="15" fill="#713F12">지도 SDK (브라우저)</text>
+  <path d="M512.5,144 L512.5,206" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="522.5" y="180" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">칸 추가 · 삭제</text>
+  <path d="M797.5,144 L797.5,206" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="807.5" y="180" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">이름 · 주소 채움</text>
+  <path d="M1082.5,144 L1082.5,206" fill="none" stroke="#475569" stroke-width="2.6" marker-start="url(#arr)" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1092.5" y="180" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">열기 / 고른 주소</text>
+  <path d="M1350,144 L1350,206" fill="none" stroke="#475569" stroke-width="2.6" marker-start="url(#arr)" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="1360" y="180" text-anchor="start" font-size="14" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">주소 → 위도·경도</text>
+  <path d="M1490,144 L1490,330 L1490,418" fill="none" stroke="#E11D48" stroke-width="2.6" marker-end="url(#arrL)" stroke-linejoin="round"/>
+  <rect x="1240" y="420" width="280" height="62" rx="31" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1380" y="447" text-anchor="middle" font-size="17" font-weight="700" fill="#BE123C">④ 중간 지점 계산으로</text>
+  <text x="1380" y="470" text-anchor="middle" font-size="14" fill="#9F1239">participants 배열을 넘김</text>
+  <text x="1380" y="508" text-anchor="middle" font-size="13" fill="#9F1239" font-family="Consolas,'Courier New',monospace">{ participantName, address,</text>
+  <text x="1380" y="526" text-anchor="middle" font-size="13" fill="#9F1239" font-family="Consolas,'Courier New',monospace">  latitude, longitude } × N</text>
+  <path d="M600,326 L600,394" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="480" y="366" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GET /main</text>
+  <path d="M710,394 L710,326" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="720" y="366" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">HTML (빈 2칸 + 내 정보 + 친구 목록)</text>
+  <g><rect x="80" y="398" width="1130" height="140" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="110" y="448" font-size="32" font-weight="700" fill="#1D4ED8">Controller</text>
+  <text x="110" y="480" font-size="18" fill="#334155">요청 받기 · 화면 고르기</text>
+  </g>
+  <rect x="380" y="424" width="550" height="90" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="396" y="453" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#1E3A8A">LocationController</text>
+  <text x="396" y="480" font-size="15" fill="#475569">getLocations : 빈 참가자 2칸 만들기</text>
+  <text x="396" y="503" font-size="15" fill="#475569">로그인했으면 1번 칸 = 내 정보, model.friends = 친구</text>
+  <path d="M512.5,540 L512.5,600" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="522.5" y="576" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findById</text>
+  <path d="M797.5,540 L797.5,600" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <text x="807.5" y="576" text-anchor="start" font-size="15" fill="#334155" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">getFriends</text>
+  <g><rect x="80" y="604" width="1130" height="120" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="110" y="654" font-size="32" font-weight="700" fill="#047857">Service</text>
+  <text x="110" y="686" font-size="18" fill="#334155">판단 · 처리</text>
+  </g>
+  <rect x="380" y="630" width="265" height="67" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="396" y="659" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">MemberService</text>
+  <text x="396" y="686" font-size="15" fill="#475569">내 이름 · 주소</text>
+  <rect x="665" y="630" width="265" height="67" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+  <text x="681" y="659" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#065F46">FriendshipService</text>
+  <text x="681" y="686" font-size="15" fill="#475569">수락된 친구 목록</text>
+  <path d="M512.5,726 L512.5,786" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M797.5,726 L797.5,786" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <g><rect x="80" y="790" width="1130" height="110" rx="18" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="110" y="836" font-size="32" font-weight="700" fill="#B45309">Repository</text>
+  <text x="110" y="868" font-size="18" fill="#334155">DB 조회</text>
+  </g>
+  <rect x="380" y="822" width="265" height="46" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="512.5" y="852" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#78350F">MemberRepository</text>
+  <rect x="665" y="822" width="265" height="46" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="797.5" y="852" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="18" font-weight="700" fill="#78350F">FriendshipRepository</text>
+  <path d="M600,870 L600,958" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M710,870 L710,958" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+  <path d="M545,976 L545,1034 A110,18 0 0 0 765,1034 L765,976" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <ellipse cx="655" cy="976" rx="110" ry="18" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+  <text x="655" y="1020" text-anchor="middle" font-size="23" font-weight="700" fill="#78350F">MySQL</text>
+  <text x="655" y="1044" text-anchor="middle" font-size="13" fill="#92400E">member · friendship</text>
+  <text x="40" y="1058" text-anchor="start" font-size="15" fill="#94A3B8">기능별 구조 ③ 참가자 입력 (칸 · 주소 검색 · 친구 선택 · 제출)</text>
+</svg>
