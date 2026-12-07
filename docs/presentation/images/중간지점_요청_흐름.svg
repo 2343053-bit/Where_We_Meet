@@ -20,7 +20,7 @@
   <circle cx="132" cy="235" r="26" fill="#10B981"/><text x="132" y="244" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">2</text>
   <text x="182" y="224" font-size="17" font-weight="700" fill="#047857">Service</text>
   <text x="182" y="260" font-family="Consolas,'Courier New',monospace" font-size="26" font-weight="700" fill="#065F46">MeetingPointServiceImpl</text>
-  <text x="640" y="243" font-size="21" fill="#334155">참가자 전원을 감싸는 가장 작은 원의 중심 = 중간 지점 계산</text>
+  <text x="640" y="243" font-size="21" fill="#334155">가장 작은 원의 중심(중간 지점)과 반지름(가장 먼 사람까지) 계산</text>
 
   <line x1="800" y1="292" x2="800" y2="326" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
 
@@ -29,8 +29,8 @@
   <circle cx="132" cy="385" r="26" fill="#10B981"/><text x="132" y="394" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">3</text>
   <text x="182" y="374" font-size="17" font-weight="700" fill="#047857">Service</text>
   <text x="182" y="410" font-family="Consolas,'Courier New',monospace" font-size="26" font-weight="700" fill="#065F46">MeetingPointAdjuster</text>
-  <text x="640" y="376" font-size="21" fill="#334155">바다이거나 주변에 음식점·카페가 적으면</text>
-  <text x="640" y="408" font-size="21" fill="#334155">지하철역 → 기차역 → 주요 거점 순서로 중간 지점을 옮김</text>
+  <text x="640" y="376" font-size="21" fill="#334155">먼 거리(반지름 30km 초과)면 가장 가까운 주요 거점으로 바로,</text>
+  <text x="640" y="408" font-size="21" fill="#334155">아니면 놀 곳이 없을 때만 지하철역 → 기차역 → 주요 거점 순서로 옮김</text>
 
   <line x1="430" y1="442" x2="430" y2="476" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
   <line x1="1170" y1="442" x2="1170" y2="476" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
