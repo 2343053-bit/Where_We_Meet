@@ -51,14 +51,11 @@ cd C:\Users\zeanr\Desktop\vscode\Where_We_Meet
 정상 실행 후 브라우저에서 접속합니다.
 
 ```text
-http://localhost:8080
+http://localhost:8080/where-we-meet
 ```
 
-정적 welcome 페이지는 다음 주소로도 확인할 수 있습니다.
-
-```text
-http://localhost:8080/index.html
-```
+모든 주소 앞에 공통 경로 `/where-we-meet` 이 붙습니다. (`application.properties` 의 `server.servlet.context-path`)
+`http://localhost:8080` 으로만 접속하면 404 가 나옵니다.
 
 서버를 종료하려면 실행 중인 터미널에서 `Ctrl + C`를 누릅니다.
 
