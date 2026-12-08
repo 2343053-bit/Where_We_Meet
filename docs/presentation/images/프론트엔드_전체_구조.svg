@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1110" viewBox="0 0 1600 1110" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1110" fill="#FFFFFF"/>
+
+  <!-- 제목 -->
+  <text x="800" y="46" text-anchor="middle" font-size="30" font-weight="700" fill="#0F172A">프론트엔드 전체 구조</text>
+  <text x="800" y="78" text-anchor="middle" font-size="17" fill="#475569">HTML 은 서버(Thymeleaf 템플릿)가 만들고, 동작은 JS 가 붙인다 · 괄호 = 그 화면을 돌려주거나 JS 가 부르는 컨트롤러</text>
+
+  <!-- ===== 공통 조각 ===== -->
+  <rect x="40" y="100" width="1520" height="125" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="62" y="130" font-size="17" font-weight="700" fill="#334155">모든 화면 공통</text>
+  <text x="200" y="130" font-size="15" fill="#64748B">templates/fragments/ 조각을 페이지마다 th:replace 로 끼워 넣음</text>
+
+  <rect x="60" y="145" width="360" height="65" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="80" y="172" font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#1E293B">head :: common</text>
+  <text x="80" y="197" font-size="14" fill="#475569">&lt;head&gt; 공통 · css/base.css</text>
+
+  <rect x="440" y="145" width="700" height="65" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="460" y="172" font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#1E293B">header / header_mypage :: siteHeader</text>
+  <text x="460" y="197" font-size="14" fill="#475569">로그인 전 · 후 상단 메뉴, 관리자면 "관리자" 링크  (GlobalControllerAdvice : isAuthenticated · isAdmin)</text>
+
+  <rect x="1160" y="145" width="380" height="65" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1180" y="172" font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#1E293B">langSwitch</text>
+  <text x="1180" y="197" font-size="14" fill="#475569">한국어 | English  (?lang= → LocaleConfig)</text>
+
+  <!-- ===== main 화면 ===== -->
+  <rect x="40" y="250" width="1000" height="700" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="62" y="286" font-family="Consolas,'Courier New',monospace" font-size="24" font-weight="700" fill="#1E3A8A">main.html</text>
+  <text x="208" y="286" font-size="19" font-weight="700" fill="#1D4ED8">(LocationController · GET /main)</text>
+  <text x="62" y="312" font-size="14" fill="#475569">지도 화면 · 제출하면 페이지를 다시 열지 않고 fetch 로 결과만 다시 그림 · css/main.css · css/game.css</text>
+
+  <!-- main 전용 조각 -->
+  <rect x="60" y="325" width="225" height="60" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="76" y="349" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#1E3A8A">participant</text>
+  <text x="76" y="371" font-size="13" fill="#475569">참가자 칸 1개 (+ template)</text>
+  <rect x="305" y="325" width="225" height="60" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="321" y="349" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#1E3A8A">placePanel</text>
+  <text x="321" y="371" font-size="13" fill="#475569">주변 장소 패널 · 카드 template</text>
+  <rect x="550" y="325" width="225" height="60" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="566" y="349" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#1E3A8A">gameHub</text>
+  <text x="566" y="371" font-size="13" fill="#475569">게임으로 정하기 창 &lt;dialog&gt;</text>
+  <rect x="795" y="325" width="225" height="60" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="811" y="349" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#1E3A8A">jsMessages</text>
+  <text x="811" y="371" font-size="13" fill="#475569">window.APP_DATA 만들기</text>
+
+  <line x1="540" y1="387" x2="540" y2="408" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="556" y="403" font-size="13" fill="#64748B">HTML 이 완성된 뒤 실행</text>
+
+  <!-- main.js -->
+  <rect x="380" y="410" width="320" height="60" rx="12" fill="#3B82F6"/>
+  <text x="540" y="436" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="19" font-weight="700" fill="#FFFFFF">js/main.js</text>
+  <text x="540" y="459" text-anchor="middle" font-size="13" fill="#DBEAFE">시작점 · 모듈을 import 해서 조립만 (type="module")</text>
+
+  <!-- 버스 화살표 -->
+  <line x1="540" y1="470" x2="540" y2="484" stroke="#475569" stroke-width="3"/>
+  <line x1="172" y1="484" x2="907" y2="484" stroke="#475569" stroke-width="3"/>
+  <line x1="172" y1="484" x2="172" y2="497" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="417" y1="484" x2="417" y2="497" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="662" y1="484" x2="662" y2="497" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="907" y1="484" x2="907" y2="497" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- 모듈 폴더 4칸 -->
+  <g font-family="Consolas,'Courier New',monospace" font-size="15" fill="#1E293B">
+    <rect x="60" y="500" width="225" height="210" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="76" y="526" font-size="18" font-weight="700" fill="#1E3A8A">participants/</text>
+    <text x="76" y="572">participantList.js</text>
+    <text x="76" y="592">addressSearch.js</text>
+    <text x="76" y="612">friendSelect.js</text>
+    <text x="76" y="632">submit.js</text>
+
+    <rect x="305" y="500" width="225" height="210" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="321" y="526" font-size="18" font-weight="700" fill="#1E3A8A">map/</text>
+    <text x="321" y="572">createMap.js</text>
+    <text x="321" y="592">currentLocation.js</text>
+    <text x="321" y="612">CoorsdtoAddr.js</text>
+    <text x="321" y="632">resultMarkers.js</text>
+    <text x="321" y="652">places.js</text>
+    <text x="321" y="672">placePanel.js</text>
+    <text x="321" y="692">carRoutes.js</text>
+
+    <rect x="550" y="500" width="225" height="210" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="566" y="526" font-size="18" font-weight="700" fill="#1E3A8A">game/</text>
+    <text x="566" y="572">gameHub.js</text>
+    <text x="566" y="592">games/roulette.js</text>
+    <text x="566" y="612">games/lottery.js</text>
+    <text x="566" y="632">games/marble.js</text>
+
+    <rect x="795" y="500" width="225" height="210" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="811" y="526" font-size="18" font-weight="700" fill="#1E3A8A">util/ · appData</text>
+    <text x="811" y="572">util/i18n.js</text>
+    <text x="811" y="592">util/url.js</text>
+    <text x="811" y="612">util/langSwitch.js</text>
+    <text x="811" y="632">util/clipboard.js</text>
+    <text x="811" y="652">appData.js</text>
+  </g>
+  <g font-size="13" fill="#64748B">
+    <text x="76" y="547">입력 폼 (+/-, 주소, 친구, 제출)</text>
+    <text x="321" y="547">지도 · 마커 · 장소 패널 · 경로</text>
+    <text x="566" y="547">게임 창 + 게임 규약</text>
+    <text x="811" y="547">번역 · 공통 경로 · 언어 · 복사</text>
+    <text x="566" y="665">게임은 이름만 받고</text>
+    <text x="566" y="684">당첨 번호만 돌려줌</text>
+  </g>
+
+  <!-- api/ -->
+  <rect x="60" y="735" width="960" height="100" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="76" y="761" font-family="Consolas,'Courier New',monospace" font-size="18" font-weight="700" fill="#1E3A8A">api/</text>
+  <text x="128" y="761" font-size="14" fill="#64748B">외부 호출을 Promise 로 감쌈 · 화면은 건드리지 않음</text>
+
+  <rect x="80" y="772" width="270" height="52" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="94" y="794" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#1E293B">geocoder.js</text>
+  <text x="94" y="814" font-size="13" fill="#475569">주소 ↔ 좌표 · submit.js, main.js 가 부름</text>
+  <rect x="405" y="772" width="270" height="52" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="419" y="794" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#1E293B">meetingPointApi.js</text>
+  <text x="419" y="814" font-size="13" fill="#475569">중간 지점 · CSRF 헤더 · main.js 가 부름</text>
+  <rect x="730" y="772" width="270" height="52" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="744" y="794" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#1E293B">routeApi.js</text>
+  <text x="744" y="814" font-size="13" fill="#475569">경로 + 시간 · carRoutes.js 가 부름</text>
+
+  <line x1="215" y1="826" x2="215" y2="861" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="540" y1="826" x2="540" y2="861" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="865" y1="826" x2="865" y2="861" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- 연결 대상 -->
+  <rect x="80" y="865" width="270" height="65" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="94" y="891" font-size="15" font-weight="700" fill="#4C1D95">카카오 지도 SDK (브라우저)</text>
+  <text x="94" y="914" font-size="13" fill="#475569">Geocoder · Places (places.js 가 직접)</text>
+  <rect x="405" y="865" width="270" height="65" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="419" y="891" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#065F46">POST /api/meeting-points</text>
+  <text x="419" y="914" font-size="14" font-weight="700" fill="#047857">(MeetingPointController)</text>
+  <rect x="730" y="865" width="270" height="65" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="744" y="891" font-family="Consolas,'Courier New',monospace" font-size="15" font-weight="700" fill="#065F46">GET /api/route/car/path</text>
+  <text x="744" y="914" font-size="14" font-weight="700" fill="#047857">(RouteController)</text>
+
+  <!-- ===== 그 밖의 화면 ===== -->
+  <text x="1070" y="272" font-size="19" font-weight="700" fill="#0F172A">그 밖의 화면</text>
+  <text x="1196" y="272" font-size="14" fill="#64748B">일반 &lt;script&gt; (모듈 아님) · js/member/*.js</text>
+
+  <!-- 회원 -->
+  <rect x="1070" y="290" width="490" height="270" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="1090" y="320" font-size="18" font-weight="700" fill="#047857">회원  (MemberController)</text>
+  <g font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#065F46">
+    <text x="1090" y="358">login.html</text>
+    <text x="1090" y="392">fail.html</text>
+    <text x="1090" y="426">signup.html</text>
+    <text x="1090" y="460">mypage.html</text>
+    <text x="1090" y="494">edit_mypage.html</text>
+    <text x="1090" y="528">account_deleted.html</text>
+  </g>
+  <g font-size="14" fill="#334155">
+    <text x="1290" y="358">로그인 · POST /login 은 Spring Security</text>
+    <text x="1290" y="392">로그인 실패</text>
+    <text x="1290" y="426">가입 · <tspan font-family="Consolas,'Courier New',monospace" font-size="13">signupError · addressSearch</tspan></text>
+    <text x="1290" y="460">내 정보 · <tspan font-family="Consolas,'Courier New',monospace" font-size="13">deleteAccountConfirm</tspan></text>
+    <text x="1290" y="494"><tspan font-family="Consolas,'Courier New',monospace" font-size="13">addressSearch · profileImagePreview</tspan></text>
+    <text x="1290" y="528">탈퇴 완료</text>
+  </g>
+
+  <!-- 친구 -->
+  <rect x="1070" y="575" width="490" height="140" rx="16" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="1090" y="605" font-size="18" font-weight="700" fill="#B45309">친구  (FriendshipController)</text>
+  <text x="1365" y="605" font-size="14" fill="#92400E">templates/friends/</text>
+  <g font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#78350F">
+    <text x="1090" y="641">friendList.html</text>
+    <text x="1090" y="671">sendRequest.html</text>
+    <text x="1090" y="701">receivedRequestList.html</text>
+  </g>
+  <g font-size="14" fill="#334155">
+    <text x="1330" y="641">친구 목록 · 삭제</text>
+    <text x="1330" y="671">친구 요청 보내기</text>
+    <text x="1330" y="701">받은 요청 수락 · 거절</text>
+  </g>
+
+  <!-- 관리자 -->
+  <rect x="1070" y="730" width="490" height="115" rx="16" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="1090" y="760" font-size="18" font-weight="700" fill="#6D28D9">관리자  (AdminController)</text>
+  <text x="1338" y="760" font-size="14" fill="#5B21B6">css/admin.css</text>
+  <g font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#4C1D95">
+    <text x="1090" y="796">admin/members.html</text>
+    <text x="1090" y="828">admin/landmarks.html</text>
+  </g>
+  <g font-size="14" fill="#334155">
+    <text x="1300" y="796">회원 목록 · 강제 탈퇴</text>
+    <text x="1300" y="828">주요 거점 · <tspan font-family="Consolas,'Courier New',monospace" font-size="13">addressSearch</tspan></text>
+  </g>
+
+  <!-- 오류 · 기타 -->
+  <rect x="1070" y="860" width="490" height="90" rx="16" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
+  <g font-family="Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#1E293B">
+    <text x="1090" y="893">error.html</text>
+    <text x="1090" y="928">GET /</text>
+  </g>
+  <g font-size="14" fill="#334155">
+    <text x="1200" y="893">오류 화면 · error.css  (Spring Boot 오류 처리)</text>
+    <text x="1200" y="928">/main 으로 이동  (HomeController)</text>
+  </g>
+
+  <!-- ===== 외부 라이브러리 ===== -->
+  <rect x="40" y="970" width="1520" height="120" rx="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="62" y="999" font-size="17" font-weight="700" fill="#334155">외부 라이브러리</text>
+  <text x="200" y="999" font-size="15" fill="#64748B">쓰는 페이지에만 &lt;script&gt; 로 불러옴 (CDN)</text>
+  <g>
+    <rect x="60" y="1012" width="360" height="62" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="76" y="1037" font-size="15" font-weight="700" fill="#4C1D95">카카오 지도 SDK (services)</text>
+    <text x="76" y="1060" font-size="13" fill="#475569">main.html → map/*, api/geocoder.js</text>
+    <rect x="440" y="1012" width="360" height="62" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="456" y="1037" font-size="15" font-weight="700" fill="#4C1D95">다음 우편번호</text>
+    <text x="456" y="1060" font-size="13" fill="#475569">main · signup · edit_mypage · admin/landmarks</text>
+    <rect x="820" y="1012" width="360" height="62" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="836" y="1037" font-size="15" font-weight="700" fill="#4C1D95">canvas-confetti</text>
+    <text x="836" y="1060" font-size="13" fill="#475569">game/gameHub.js 당첨 색종이 (없으면 효과만 빠짐)</text>
+    <rect x="1200" y="1012" width="340" height="62" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="1216" y="1037" font-size="15" font-weight="700" fill="#4C1D95">matter.js</text>
+    <text x="1216" y="1060" font-size="13" fill="#475569">games/marble.js 물리 엔진</text>
+  </g>
+</svg>
