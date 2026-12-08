@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrS" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .m { font-family: Consolas,'Courier New',monospace; }
+      .bt { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .bm { font-family: Consolas,'Courier New',monospace; font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .bd { font-size: 13px; fill: #475569; }
+      .bdm { font-family: Consolas,'Courier New',monospace; font-size: 12.5px; fill: #334155; }
+      .lab { font-size: 12px; fill: #64748B; }
+      .a { stroke: #475569; stroke-width: 2.5; marker-end: url(#arr); fill: none; }
+      .ab { stroke: #475569; stroke-width: 2.5; marker-end: url(#arr); marker-start: url(#arrS); fill: none; }
+      .chip { font-size: 13px; fill: #1E293B; }
+      .sec { font-size: 16px; font-weight: 700; fill: #1E293B; }
+      .lane { font-size: 16px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1600" height="1010" fill="#FFFFFF"/>
+
+  <text x="800" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#0F172A">REST API 로 새로고침 없이 결과 띄우기</text>
+  <text x="800" y="76" text-anchor="middle" font-size="16" fill="#475569">페이지 전체를 다시 받지 않고, 데이터(JSON)만 주고받은 뒤 JS 가 지도 · 패널 중 바뀐 부분만 다시 그린다</text>
+
+  <!-- ===== 비교 ===== -->
+  <rect x="40" y="96" width="750" height="128" rx="16" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2"/>
+  <text x="60" y="125" font-size="16" font-weight="700" fill="#991B1B">보통의 폼 제출</text>
+  <text x="182" y="125" font-size="13" fill="#B91C1C">(이 화면은 이렇게 하지 않음)</text>
+  <g>
+    <rect x="58" y="148" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#FCA5A5"/>
+    <text x="98" y="180" text-anchor="middle" class="chip">[제출]</text>
+    <line class="a" x1="140" y1="175" x2="158" y2="175"/>
+    <rect x="162" y="148" width="200" height="54" rx="10" fill="#FFFFFF" stroke="#FCA5A5"/>
+    <text x="176" y="171" class="chip">POST → 서버가</text>
+    <text x="176" y="191" class="chip">HTML 전체를 새로 만듦</text>
+    <line class="a" x1="364" y1="175" x2="382" y2="175"/>
+    <rect x="386" y="148" width="170" height="54" rx="10" fill="#FFFFFF" stroke="#FCA5A5"/>
+    <text x="400" y="171" class="chip">브라우저가 페이지를</text>
+    <text x="400" y="191" class="chip">통째로 다시 그림</text>
+    <line class="a" x1="558" y1="175" x2="576" y2="175"/>
+    <rect x="580" y="148" width="192" height="54" rx="10" fill="#FEE2E2" stroke="#EF4444"/>
+    <text x="594" y="171" class="chip" style="font-weight:700;fill:#991B1B">새로고침 · 깜빡임</text>
+    <text x="594" y="191" class="chip" style="fill:#991B1B">지도 · 입력값이 처음 상태로</text>
+  </g>
+
+  <rect x="810" y="96" width="750" height="128" rx="16" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="830" y="125" font-size="16" font-weight="700" fill="#065F46">우리 방식</text>
+  <text x="912" y="125" font-size="13" fill="#047857">fetch + @RestController</text>
+  <g>
+    <rect x="828" y="148" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <text x="868" y="180" text-anchor="middle" class="chip">[제출]</text>
+    <line class="a" x1="910" y1="175" x2="928" y2="175"/>
+    <rect x="932" y="148" width="200" height="54" rx="10" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <text x="946" y="171" class="chip">fetch → 서버는</text>
+    <text x="946" y="191" class="chip">데이터(JSON)만 돌려줌</text>
+    <line class="a" x1="1134" y1="175" x2="1152" y2="175"/>
+    <rect x="1156" y="148" width="170" height="54" rx="10" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <text x="1170" y="171" class="chip">JS 가 바뀐 부분만</text>
+    <text x="1170" y="191" class="chip">다시 그림</text>
+    <line class="a" x1="1328" y1="175" x2="1346" y2="175"/>
+    <rect x="1350" y="148" width="192" height="54" rx="10" fill="#D1FAE5" stroke="#10B981"/>
+    <text x="1364" y="171" class="chip" style="font-weight:700;fill:#065F46">새로고침 없음</text>
+    <text x="1364" y="191" class="chip" style="fill:#065F46">지도 · 입력값 그대로</text>
+  </g>
+
+  <!-- ===== 레인 ===== -->
+  <rect x="40" y="245" width="300" height="665" rx="14" fill="#F8FAFC"/>
+  <rect x="360" y="245" width="470" height="665" rx="14" fill="#EFF6FF"/>
+  <rect x="850" y="245" width="380" height="665" rx="14" fill="#ECFDF5"/>
+  <rect x="1250" y="245" width="310" height="665" rx="14" fill="#F5F3FF"/>
+  <text class="lane" x="190" y="272" text-anchor="middle" style="fill:#334155">화면 (main.html)</text>
+  <text class="lane" x="595" y="272" text-anchor="middle" style="fill:#1D4ED8">JS (브라우저)</text>
+  <text class="lane" x="1040" y="272" text-anchor="middle" style="fill:#047857">서버 (Spring)</text>
+  <text class="lane" x="1405" y="272" text-anchor="middle" style="fill:#6D28D9">카카오</text>
+
+  <!-- ① 제출 -->
+  <text class="sec" x="56" y="306">① [제출] → 중간 지점</text>
+
+  <!-- r1 -->
+  <rect x="60" y="318" width="260" height="46" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+  <text class="bt" x="74" y="338">[제출] 클릭</text>
+  <text class="bdm" x="74" y="356">form#participantForm</text>
+  <line class="a" x1="322" y1="341" x2="376" y2="341"/>
+  <rect x="380" y="318" width="430" height="46" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text class="bm" x="394" y="338">participants/submit.js</text>
+  <text class="bd" x="394" y="356"><tspan class="bdm">e.preventDefault()</tspan>  폼이 서버로 제출되며 새로고침되는 것을 막음</text>
+
+  <!-- r2 -->
+  <rect x="380" y="378" width="430" height="46" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text class="bm" x="394" y="398">api/geocoder.js</text>
+  <text class="bd" x="394" y="416">주소 → 좌표 (참가자 수만큼 동시에, Promise)</text>
+  <line class="ab" x1="814" y1="401" x2="1266" y2="401"/>
+  <rect x="1270" y="378" width="270" height="46" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <text class="bt" x="1284" y="398">카카오 Geocoder</text>
+  <text class="bd" x="1284" y="416">지도 SDK (브라우저에서 바로)</text>
+
+  <!-- r3 -->
+  <rect x="380" y="438" width="430" height="46" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text class="bm" x="394" y="458">api/meetingPointApi.js</text>
+  <text class="bd" x="394" y="476"><tspan class="bdm">fetch POST /api/meeting-points</tspan> · JSON + CSRF 헤더</text>
+  <line class="a" x1="812" y1="461" x2="866" y2="461"/>
+  <text class="lab" x="839" y="453" text-anchor="middle">요청</text>
+  <rect x="870" y="438" width="340" height="46" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+  <text class="bm" x="884" y="458">MeetingPointController</text>
+  <text class="bd" x="884" y="476"><tspan class="bdm">@RestController</tspan> · <tspan class="bdm">@RequestBody</tspan> 로 JSON → 객체</text>
+
+  <!-- r4 -->
+  <rect x="870" y="498" width="340" height="46" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+  <text class="bm" x="884" y="518">MeetingPointService</text>
+  <text class="bd" x="884" y="536">최소 포함 원 계산 → 필요하면 옮기기</text>
+  <line class="ab" x1="1214" y1="521" x2="1266" y2="521"/>
+  <rect x="1270" y="498" width="270" height="46" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <text class="bt" x="1284" y="518">카카오 로컬 API</text>
+  <text class="bd" x="1284" y="536">놀 곳 · 역 검색 (옮길 때만)</text>
+
+  <!-- r5 -->
+  <rect x="870" y="558" width="340" height="46" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+  <text class="bm" x="884" y="578">return MeetingPoint</text>
+  <text class="bd" x="884" y="596">자바 객체를 Spring(Jackson)이 JSON 으로</text>
+  <line class="a" x1="868" y1="581" x2="814" y2="581"/>
+  <text class="lab" x="841" y="573" text-anchor="middle">응답</text>
+  <rect x="380" y="558" width="430" height="46" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text class="bm" x="394" y="578">response.json()</text>
+  <text class="bdm" x="394" y="596">{ meetingLatitude, adjusted, anchorName, … }</text>
+
+  <!-- r6 -->
+  <rect x="380" y="618" width="430" height="70" rx="10" fill="#3B82F6"/>
+  <text class="bm" x="394" y="640" style="fill:#FFFFFF">main.js  showResult()</text>
+  <text class="bdm" x="394" y="660" style="fill:#DBEAFE">clearResult → drawResult → showMeetingNotice</text>
+  <text class="bdm" x="394" y="679" style="fill:#DBEAFE">→ searchNearbyPlaces (주변 장소 · 패널)</text>
+  <line class="a" x1="378" y1="653" x2="324" y2="653"/>
+  <rect x="60" y="618" width="260" height="70" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+  <text class="bt" x="74" y="641">바뀐 부분만 다시 그림</text>
+  <text class="bd" x="74" y="661">★ 중간 지점 · 참가자 마커</text>
+  <text class="bd" x="74" y="679">안내 문구 · 장소 패널</text>
+
+  <!-- r7 -->
+  <rect x="60" y="702" width="260" height="46" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="1.8"/>
+  <text class="bt" x="74" y="722" style="fill:#065F46">새로고침 없음</text>
+  <text class="bd" x="74" y="740" style="fill:#065F46">주소창 · 입력값 · 지도 그대로</text>
+
+  <!-- ② 경로 -->
+  <line x1="56" y1="768" x2="1544" y2="768" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="sec" x="56" y="796">② 장소 클릭 → 경로 (같은 방식)</text>
+
+  <!-- r8 -->
+  <rect x="60" y="808" width="260" height="46" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+  <text class="bt" x="74" y="828">장소 카드 · 마커 클릭</text>
+  <text class="bd" x="74" y="846">selectPlace(place)</text>
+  <line class="a" x1="322" y1="831" x2="376" y2="831"/>
+  <rect x="380" y="808" width="430" height="46" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text class="bm" x="394" y="828">map/carRoutes.js → api/routeApi.js</text>
+  <text class="bd" x="394" y="846"><tspan class="bdm">fetch GET /api/route/car/path</tspan> · 참가자마다 동시에</text>
+  <line class="ab" x1="814" y1="831" x2="866" y2="831"/>
+  <rect x="870" y="808" width="340" height="46" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+  <text class="bm" x="884" y="828">RouteController → RouteService</text>
+  <text class="bd" x="884" y="846">응답 JSON <tspan class="bdm">{ seconds, path }</tspan></text>
+  <line class="ab" x1="1214" y1="831" x2="1266" y2="831"/>
+  <rect x="1270" y="808" width="270" height="46" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <text class="bt" x="1284" y="828">카카오모빌리티</text>
+  <text class="bd" x="1284" y="846">자동차 길찾기</text>
+
+  <!-- r9 -->
+  <rect x="380" y="864" width="430" height="38" rx="10" fill="#3B82F6"/>
+  <text class="bd" x="394" y="888" style="fill:#FFFFFF"><tspan class="bdm" style="fill:#FFFFFF">Promise.all</tspan> 로 다 받으면 → 경로 선(Polyline) + 시간 말풍선</text>
+  <line class="a" x1="378" y1="883" x2="324" y2="883"/>
+  <rect x="60" y="864" width="260" height="38" rx="10" fill="#D1FAE5" stroke="#10B981" stroke-width="1.8"/>
+  <text class="bd" x="74" y="888" style="fill:#065F46;font-weight:700">경로 선 · 이동 시간만 추가</text>
+
+  <!-- ===== 핵심 3가지 ===== -->
+  <g>
+    <rect x="40" y="928" width="500" height="64" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+    <text class="bt" x="60" y="954">① 기본 제출 막기</text>
+    <text class="bd" x="60" y="978"><tspan class="bdm">submit.js</tspan> 의 <tspan class="bdm">e.preventDefault()</tspan> → 페이지가 다시 열리지 않음</text>
+    <rect x="550" y="928" width="500" height="64" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+    <text class="bt" x="570" y="954">② 데이터(JSON)만 주고받기</text>
+    <text class="bd" x="570" y="978"><tspan class="bdm">fetch</tspan> ↔ <tspan class="bdm">@RestController</tspan> : 화면 이름이 아니라 객체를 돌려줌</text>
+    <rect x="1060" y="928" width="500" height="64" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+    <text class="bt" x="1080" y="954">③ 바뀐 부분만 다시 그리기</text>
+    <text class="bd" x="1080" y="978"><tspan class="bdm">showResult</tspan> : 이전 마커를 지우고 새 결과로 그림</text>
+  </g>
+</svg>
