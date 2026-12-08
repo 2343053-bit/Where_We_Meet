@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .m { font-family: Consolas,'Courier New',monospace; }
+      .name { font-family: Consolas,'Courier New',monospace; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .impl { font-family: Consolas,'Courier New',monospace; font-size: 11px; fill: #334155; }
+      .url { font-family: Consolas,'Courier New',monospace; font-size: 12px; fill: #1E293B; }
+      .d { font-size: 12px; fill: #475569; }
+      .tag { font-size: 13px; font-weight: 700; }
+      .a { stroke: #475569; stroke-width: 2.5; marker-end: url(#arr); }
+      .side { font-size: 12.5px; fill: #475569; }
+      .sname { font-family: Consolas,'Courier New',monospace; font-size: 14px; font-weight: 700; fill: #1E293B; }
+    </style>
+  </defs>
+  <rect width="1600" height="920" fill="#FFFFFF"/>
+
+  <text x="800" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#0F172A">백엔드 전체 구조</text>
+  <text x="800" y="76" text-anchor="middle" font-size="17" fill="#475569">기능별 세로 줄 · 호출은 위에서 아래로만 · 컨트롤러는 서비스 인터페이스만 알고, 구현체는 Spring 이 생성자로 넣어 줌</text>
+
+  <!-- 브라우저 -->
+  <rect x="40" y="100" width="1180" height="46" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+  <text x="62" y="129" font-size="17" font-weight="700" fill="#334155">브라우저</text>
+  <text x="150" y="129" font-size="15" fill="#475569">화면 요청 → HTML (Thymeleaf 템플릿)     ·     fetch → JSON (/api/**)     ·     모든 주소 앞에 /where-we-meet</text>
+  <line class="a" x1="630" y1="147" x2="630" y2="170"/>
+
+  <!-- 줄 이름 -->
+  <g>
+    <rect x="40" y="175" width="88" height="170" rx="10" fill="#EFF6FF"/>
+    <text x="84" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#1D4ED8">Controller</text>
+    <text x="84" y="274" text-anchor="middle" font-size="12" fill="#475569">요청 · 응답</text>
+    <rect x="40" y="385" width="88" height="190" rx="10" fill="#ECFDF5"/>
+    <text x="84" y="472" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">Service</text>
+    <text x="84" y="494" text-anchor="middle" font-size="12" fill="#475569">판단 · 처리</text>
+    <rect x="40" y="615" width="88" height="100" rx="10" fill="#FFF7ED"/>
+    <text x="84" y="658" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">Repository</text>
+    <text x="84" y="678" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">· client</text>
+    <rect x="40" y="755" width="88" height="80" rx="10" fill="#F1F5F9"/>
+    <text x="84" y="792" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">저장소</text>
+    <text x="84" y="812" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">· 외부</text>
+  </g>
+
+  <!-- ========== Controller 줄 ========== -->
+  <!-- c1 회원 -->
+  <rect x="140" y="175" width="170" height="170" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text class="tag" x="152" y="195" style="fill:#047857">회원</text>
+  <text class="name" x="152" y="219">MemberController</text>
+  <text class="url" x="152" y="243">/signup</text>
+  <text class="url" x="152" y="261">/login · /fail</text>
+  <text class="url" x="152" y="279">/mypage/**</text>
+  <text class="impl" x="152" y="309" style="font-weight:700">MemberValidator</text>
+  <text class="d" x="152" y="327">가입 입력값 검사</text>
+
+  <!-- c2 친구 -->
+  <rect x="320" y="175" width="170" height="170" rx="12" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2"/>
+  <text class="tag" x="332" y="195" style="fill:#B45309">친구</text>
+  <text class="name" x="332" y="219" style="font-size:12px">FriendshipController</text>
+  <text class="url" x="332" y="243">/friends</text>
+  <text class="url" x="332" y="261">/friends/requests/**</text>
+  <text class="url" x="332" y="279">/friends/accept</text>
+  <text class="url" x="332" y="297">/friends/reject</text>
+  <text class="url" x="332" y="315">/friends/delete</text>
+
+  <!-- c3 지도·참가자 -->
+  <rect x="500" y="175" width="170" height="170" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text class="tag" x="512" y="195" style="fill:#1D4ED8">지도 · 참가자</text>
+  <text class="name" x="512" y="219">LocationController</text>
+  <text class="url" x="512" y="243">GET /main</text>
+  <text class="d" x="512" y="261">빈 참가자 2칸 · 친구 목록</text>
+  <text class="name" x="512" y="295">HomeController</text>
+  <text class="url" x="512" y="319">GET / → /main</text>
+
+  <!-- c4 관리자 -->
+  <rect x="680" y="175" width="170" height="170" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text class="tag" x="692" y="195" style="fill:#6D28D9">관리자</text>
+  <text class="name" x="692" y="219">AdminController</text>
+  <text class="url" x="692" y="243">/admin/members</text>
+  <text class="url" x="692" y="261">/admin/landmarks</text>
+  <text class="d" x="692" y="279">+ /delete (POST)</text>
+  <text class="d" x="692" y="309">ROLE_ADMIN 만</text>
+  <text class="d" x="692" y="327">(app.admin-ids)</text>
+
+  <!-- c5 중간 지점 -->
+  <rect x="860" y="175" width="170" height="170" rx="12" fill="#F0FDFA" stroke="#14B8A6" stroke-width="2"/>
+  <text class="tag" x="872" y="195" style="fill:#0F766E">중간 지점</text>
+  <text class="name" x="872" y="219" style="font-size:10.8px">MeetingPointController</text>
+  <text class="d" x="872" y="241">@RestController · JSON</text>
+  <text class="url" x="872" y="265">POST</text>
+  <text class="url" x="872" y="283">/api/meeting-points</text>
+  <text class="impl" x="872" y="313" style="font-weight:700">@ExceptionHandler</text>
+  <text class="d" x="872" y="331">잘못된 입력 → 400</text>
+
+  <!-- c6 경로 -->
+  <rect x="1040" y="175" width="170" height="170" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/>
+  <text class="tag" x="1052" y="195" style="fill:#BE123C">경로</text>
+  <text class="name" x="1052" y="219">RouteController</text>
+  <text class="d" x="1052" y="241">@RestController · JSON</text>
+  <text class="url" x="1052" y="265">GET</text>
+  <text class="url" x="1052" y="283">/api/route/car</text>
+  <text class="url" x="1052" y="301">/api/route/car/path</text>
+
+  <!-- Controller → Service 화살표 -->
+  <line class="a" x1="225" y1="347" x2="225" y2="381"/>
+  <line class="a" x1="405" y1="347" x2="405" y2="381"/>
+  <line class="a" x1="585" y1="347" x2="585" y2="381"/>
+  <line class="a" x1="765" y1="347" x2="765" y2="381"/>
+  <line class="a" x1="945" y1="347" x2="945" y2="381"/>
+  <line class="a" x1="1125" y1="347" x2="1125" y2="381"/>
+
+  <!-- ========== Service 줄 ========== -->
+  <rect x="140" y="385" width="170" height="190" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+  <text class="name" x="152" y="409">MemberService</text>
+  <text class="impl" x="152" y="427">↳ MemberServiceImpl</text>
+  <text class="d" x="152" y="449">가입 · 수정 · 탈퇴</text>
+  <text class="d" x="152" y="467">비밀번호 BCrypt · 사진 저장</text>
+  <text class="impl" x="152" y="503" style="font-weight:700;font-size:11px">CustomUserDetailsService</text>
+  <text class="d" x="152" y="521">로그인 때 회원 조회</text>
+  <text class="d" x="152" y="539">app.admin-ids → ADMIN</text>
+
+  <rect x="320" y="385" width="170" height="190" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+  <text class="name" x="332" y="409">FriendshipService</text>
+  <text class="impl" x="332" y="427" style="font-size:11px">↳ FriendshipServiceImpl</text>
+  <text class="d" x="332" y="449">요청 · 수락 · 거절 · 삭제</text>
+  <text class="d" x="332" y="467">친구 목록 (수락된 관계)</text>
+
+  <rect x="500" y="385" width="170" height="190" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2" stroke-dasharray="7 5"/>
+  <text class="d" x="512" y="409" style="font-weight:700;fill:#1D4ED8">서비스를 다시 씀</text>
+  <text class="impl" x="512" y="433" style="font-size:12.5px">MemberService</text>
+  <text class="d" x="512" y="451">로그인했으면 내 이름·주소</text>
+  <text class="impl" x="512" y="479" style="font-size:12.5px">FriendshipService</text>
+  <text class="d" x="512" y="497">친구 선택칸 목록</text>
+
+  <rect x="680" y="385" width="170" height="190" rx="12" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+  <text class="name" x="692" y="409">LandmarkService</text>
+  <text class="impl" x="692" y="427">↳ LandmarkServiceImpl</text>
+  <text class="d" x="692" y="449">거점 등록 · 삭제</text>
+  <text class="d" x="692" y="467">가장 가까운 거점 찾기</text>
+  <text class="d" x="692" y="485" style="fill:#0F766E">(Adjuster 가 부름)</text>
+  <text class="impl" x="692" y="513" style="font-size:12.5px">MemberService</text>
+  <text class="d" x="692" y="531">회원 목록 · 강제 탈퇴</text>
+  <text class="d" x="692" y="549">(본인 탈퇴와 같은 메서드)</text>
+
+  <rect x="860" y="385" width="170" height="190" rx="12" fill="#FFFFFF" stroke="#14B8A6" stroke-width="2"/>
+  <text class="name" x="872" y="409" style="font-size:12.5px">MeetingPointService</text>
+  <text class="impl" x="872" y="427" style="font-size:10.5px">↳ MeetingPointServiceImpl</text>
+  <text class="d" x="872" y="445">인원 2~5명 · 좌표 검증</text>
+  <text class="impl" x="872" y="473" style="font-weight:700;font-size:11px">MinimumEnclosingCircle</text>
+  <text class="d" x="872" y="491">최소 포함 원 중심·반지름</text>
+  <text class="impl" x="872" y="519" style="font-weight:700;font-size:11px">MeetingPointAdjuster</text>
+  <text class="d" x="872" y="537">30km 초과 → 주요 거점</text>
+  <text class="d" x="872" y="555">놀 곳 없음 → 역 → 거점</text>
+
+  <rect x="1040" y="385" width="170" height="190" rx="12" fill="#FFFFFF" stroke="#F43F5E" stroke-width="2"/>
+  <text class="name" x="1052" y="409">RouteService</text>
+  <text class="impl" x="1052" y="427">↳ RouteServiceImpl</text>
+  <text class="d" x="1052" y="449">자동차 경로 좌표 + 시간</text>
+  <text class="d" x="1052" y="467">avoid=ferries (배 제외)</text>
+  <text class="d" x="1052" y="485">못 찾으면 seconds = -1</text>
+
+  <!-- Adjuster → LandmarkService -->
+
+  <!-- Service → Repository/client 화살표 -->
+  <line class="a" x1="225" y1="577" x2="225" y2="611"/>
+  <line class="a" x1="405" y1="577" x2="405" y2="611"/>
+  <line class="a" x1="765" y1="577" x2="765" y2="611"/>
+  <line class="a" x1="945" y1="577" x2="945" y2="611"/>
+  <line class="a" x1="1125" y1="577" x2="1125" y2="611"/>
+  <line class="a" x1="830" y1="577" x2="880" y2="611"/>
+
+  <!-- ========== Repository · client 줄 ========== -->
+  <rect x="140" y="615" width="170" height="100" rx="12" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2"/>
+  <text class="name" x="152" y="641" style="font-size:13px">MemberRepository</text>
+  <text class="d" x="152" y="663">JpaRepository</text>
+  <text class="d" x="152" y="681">닉네임 중복 확인</text>
+
+  <rect x="320" y="615" width="170" height="100" rx="12" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2"/>
+  <text class="name" x="332" y="641" style="font-size:12px">FriendshipRepository</text>
+  <text class="d" x="332" y="663">요청 · 친구 관계 조회</text>
+  <text class="d" x="332" y="681">(+ MemberRepository)</text>
+
+  <text x="585" y="670" text-anchor="middle" font-size="12" fill="#94A3B8">직접 쓰는 저장소 없음</text>
+
+  <rect x="680" y="615" width="170" height="100" rx="12" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2"/>
+  <text class="name" x="692" y="641" style="font-size:13px">LandmarkRepository</text>
+  <text class="d" x="692" y="663">주요 거점 저장 · 목록</text>
+
+  <rect x="860" y="615" width="170" height="100" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text class="name" x="872" y="641">KakaoLocalClient</text>
+  <text class="d" x="872" y="663">client/ · 주소 유무, 장소</text>
+  <text class="d" x="872" y="681">개수 · 역 검색 · 주소→좌표</text>
+
+  <rect x="1040" y="615" width="170" height="100" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text class="impl" x="1052" y="641" style="font-weight:700;font-size:11px">kakaoMobilityRestClient</text>
+  <text class="d" x="1052" y="663" style="font-size:11px">KakaoClientConfig @Bean</text>
+  <text class="d" x="1052" y="681" style="font-size:11px">RouteServiceImpl 전용</text>
+
+  <!-- → 저장소·외부 -->
+  <line class="a" x1="225" y1="717" x2="225" y2="751"/>
+  <line class="a" x1="405" y1="717" x2="405" y2="751"/>
+  <line class="a" x1="765" y1="717" x2="765" y2="751"/>
+  <line class="a" x1="945" y1="717" x2="945" y2="751"/>
+  <line class="a" x1="1125" y1="717" x2="1125" y2="751"/>
+
+  <!-- ========== 저장소 · 외부 ========== -->
+  <rect x="140" y="755" width="710" height="80" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="160" y="788" font-size="17" font-weight="700" fill="#1E293B">MySQL  <tspan class="m" style="font-size:15px">where_we_meet</tspan></text>
+  <text x="160" y="815" font-size="13.5" fill="#475569">member · friendship · landmark 테이블 (JPA) · 프로필 사진은 업로드 폴더에 파일로</text>
+  <rect x="860" y="755" width="170" height="80" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="872" y="785" font-size="14" font-weight="700" fill="#1E293B">카카오 로컬 API</text>
+  <text class="url" x="872" y="807">dapi.kakao.com</text>
+  <text class="d" x="872" y="824">주소 · 장소 검색</text>
+  <rect x="1040" y="755" width="170" height="80" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="1052" y="785" font-size="14" font-weight="700" fill="#1E293B">카카오모빌리티</text>
+  <text class="url" x="1052" y="807">/v1/directions</text>
+  <text class="d" x="1052" y="824">자동차 길찾기</text>
+
+  <!-- ========== 공통 설정 · 데이터 모양 ========== -->
+  <rect x="1240" y="100" width="320" height="735" rx="16" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="1260" y="132" font-size="18" font-weight="700" fill="#0F172A">공통 설정 · 데이터 모양</text>
+
+  <g>
+    <rect x="1256" y="146" width="288" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="sname" x="1270" y="168">config/SecurityConfig</text>
+    <text class="side" x="1270" y="188">/admin/** → ADMIN 만</text>
+    <text class="side" x="1270" y="206">/mypage/**, /friends/** → 로그인 필요</text>
+
+    <rect x="1256" y="226" width="288" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="sname" x="1270" y="248">config/LocaleConfig</text>
+    <text class="side" x="1270" y="268">?lang= 으로 언어 변경 · 쿠키에 1년 기억</text>
+
+    <rect x="1256" y="288" width="288" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="sname" x="1270" y="310">config/KakaoClientConfig</text>
+    <text class="side" x="1270" y="330">카카오 RestClient 2개 (로컬 · 모빌리티)</text>
+    <text class="side" x="1270" y="348">키 헤더 · 타임아웃 연결 3초 / 응답 5초</text>
+
+    <rect x="1256" y="368" width="288" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="sname" x="1270" y="390">config/ResourceConfig</text>
+    <text class="side" x="1270" y="410">업로드 폴더 → /images/** 주소로 보여 줌</text>
+
+    <rect x="1256" y="430" width="288" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="sname" x="1270" y="452" style="font-size:13px">GlobalControllerAdvice</text>
+    <text class="side" x="1270" y="472">모든 화면 모델에</text>
+    <text class="side" x="1270" y="490">isAuthenticated · isAdmin</text>
+
+    <rect x="1256" y="510" width="288" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="sname" x="1270" y="532">domain/</text>
+    <text class="side" x="1270" y="552">Member · Friendship · Landmark</text>
+    <text class="side" x="1270" y="570">  → JPA 엔티티 (DB 테이블)</text>
+    <text class="side" x="1270" y="590">MeetingPoint · ParticipantLocation</text>
+    <text class="side" x="1270" y="608">  → API 요청 · 응답 JSON 모양</text>
+
+    <rect x="1256" y="628" width="288" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="sname" x="1270" y="650">dto/ParticipantForm</text>
+    <text class="side" x="1270" y="670">main 화면 참가자 폼 (빈 2칸)</text>
+
+    <rect x="1256" y="690" width="288" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="sname" x="1270" y="712" style="font-size:13px">application.properties</text>
+    <text class="side" x="1270" y="732">context-path /where-we-meet</text>
+    <text class="side" x="1270" y="750">MySQL 주소 · JPA · 업로드 크기</text>
+    <text class="side" x="1270" y="768">app.admin-ids (관리자 아이디)</text>
+    <text class="sname" x="1270" y="792" style="font-size:12px">application-secret.properties</text>
+    <text class="side" x="1270" y="810">카카오 키 · DB 계정 · resource_path</text>
+  </g>
+
+  <text x="800" y="880" text-anchor="middle" font-size="15" fill="#475569">서비스 = 인터페이스(service/) + 구현체(service/impl/) · MeetingPointAdjuster · MinimumEnclosingCircle 은 서비스 안에서만 쓰는 도우미라 인터페이스 없음</text>
+</svg>
