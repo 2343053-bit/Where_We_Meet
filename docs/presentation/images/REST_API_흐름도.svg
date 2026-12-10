@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1290" viewBox="0 0 1800 1290" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+  <style>
+    .m { font-family: Consolas,'Courier New',monospace; }
+    .up { font-size: 14px; font-weight: 700; fill: #0F172A; }
+    .upm { font-family: Consolas,'Courier New',monospace; font-size: 14px; font-weight: 700; fill: #0F172A; }
+    .dn { font-size: 12.5px; fill: #475569; }
+    .dnm { font-family: Consolas,'Courier New',monospace; font-size: 12.5px; fill: #475569; }
+    .req { stroke: #334155; stroke-width: 2.2; fill: none; marker-end: url(#arr); }
+    .res { stroke: #334155; stroke-width: 2.2; fill: none; stroke-dasharray: 7 5; marker-end: url(#arr); }
+    .err { stroke: #DC2626; stroke-width: 2.2; fill: none; stroke-dasharray: 7 5; marker-end: url(#arrR); }
+    .life { stroke: #CBD5E1; stroke-width: 2; stroke-dasharray: 4 5; }
+    .json { font-family: Consolas,'Courier New',monospace; font-size: 13px; fill: #1E293B; }
+    .jt { font-size: 14px; font-weight: 700; }
+    .num { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+  </style>
+</defs>
+<rect width="1800" height="1290" fill="#FFFFFF"/>
+<text x="900" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#0F172A">REST API 흐름도</text>
+<text x="900" y="76" text-anchor="middle" font-size="16" fill="#475569">JS(fetch)가 보낸 HTTP 요청이 서버에서 어떻게 자바 객체가 되고, 다시 JSON 응답으로 돌아오는가   ( ── 요청   - - 응답 )</text>
+<line class="life" x1="150" y1="158" x2="150" y2="1150"/>
+<rect x="40" y="100" width="220" height="58" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<text x="150" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#1D4ED8">브라우저 JS</text>
+<text x="150" y="145" text-anchor="middle" font-size="12.5" fill="#1D4ED8">fetch()</text>
+<line class="life" x1="420" y1="158" x2="420" y2="1150"/>
+<rect x="310" y="100" width="220" height="58" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+<text x="420" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#B45309">Spring Security</text>
+<text x="420" y="145" text-anchor="middle" font-size="12.5" fill="#B45309">SecurityConfig</text>
+<line class="life" x1="690" y1="158" x2="690" y2="1150"/>
+<rect x="580" y="100" width="220" height="58" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+<text x="690" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">Spring MVC</text>
+<text x="690" y="145" text-anchor="middle" font-size="12.5" fill="#334155">Jackson (JSON 변환)</text>
+<line class="life" x1="960" y1="158" x2="960" y2="1150"/>
+<rect x="850" y="100" width="220" height="58" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<text x="960" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#047857">@RestController</text>
+<text x="960" y="145" text-anchor="middle" font-size="12.5" fill="#047857">MeetingPoint / Route</text>
+<line class="life" x1="1220" y1="158" x2="1220" y2="1150"/>
+<rect x="1110" y="100" width="220" height="58" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<text x="1220" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">Service</text>
+<text x="1220" y="145" text-anchor="middle" font-size="12.5" fill="#0F766E">계산 · 카카오 호출</text>
+<rect x="30" y="178" width="1320" height="36" rx="8" fill="#1D4ED8" fill-opacity="0.10"/>
+<text x="46" y="202" font-size="17" font-weight="700" fill="#1D4ED8">① 중간 지점 계산</text>
+<text x="201" y="202" class="m" font-size="14" fill="#1D4ED8">POST /api/meeting-points</text>
+<line class="req" x1="156" y1="258" x2="414" y2="258"/>
+<text x="285" y="249" text-anchor="middle" class="upm">POST /api/meeting-points</text>
+<text x="285" y="277" text-anchor="middle" class="dn">JSON 본문 + CSRF 토큰 헤더</text>
+<line class="req" x1="426" y1="312" x2="684" y2="312"/>
+<text x="555" y="303" text-anchor="middle" class="up">CSRF 토큰 확인 ✓</text>
+<text x="555" y="331" text-anchor="middle" class="dn">토큰이 없거나 틀리면 403</text>
+<line class="req" x1="696" y1="366" x2="954" y2="366"/>
+<text x="825" y="357" text-anchor="middle" class="upm">@RequestBody</text>
+<text x="825" y="385" text-anchor="middle" class="dnm">JSON 배열 → List&lt;ParticipantLocation&gt;</text>
+<line class="req" x1="966" y1="420" x2="1214" y2="420"/>
+<text x="1090" y="411" text-anchor="middle" class="upm">findMeetingPoint(list)</text>
+<text x="1090" y="439" text-anchor="middle" class="dn">최소 포함 원 → 필요하면 옮기기</text>
+<line class="res" x1="1214" y1="474" x2="966" y2="474"/>
+<text x="1090" y="465" text-anchor="middle" class="upm">MeetingPoint 객체</text>
+<line class="res" x1="954" y1="520" x2="696" y2="520"/>
+<text x="825" y="511" text-anchor="middle" class="upm">return MeetingPoint</text>
+<text x="825" y="539" text-anchor="middle" class="dn">화면 이름이 아니라 객체를 돌려줌</text>
+<line class="res" x1="684" y1="574" x2="156" y2="574"/>
+<text x="420" y="565" text-anchor="middle" class="upm">200 OK + JSON</text>
+<text x="420" y="593" text-anchor="middle" class="dn">Jackson 이 객체 → JSON 으로 바꿈</text>
+<rect x="40" y="602" width="420" height="34" rx="8" fill="#3B82F6"/>
+<text x="56" y="624" class="m" font-size="13.5" font-weight="700" fill="#FFFFFF">response.json() → showResult() → 지도만 다시 그림</text>
+<rect x="490" y="596" width="850" height="74" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="506" y="616" font-size="13" font-weight="700" fill="#B91C1C">예외</text>
+<line class="err" x1="1214" y1="636" x2="696" y2="636"/>
+<text x="955" y="627" text-anchor="middle" class="upm" style="fill:#B91C1C">IllegalArgumentException</text>
+<text x="955" y="655" text-anchor="middle" class="dn" style="fill:#B91C1C">참가자 2~5명 아님 · 좌표 비어 있음</text>
+<line class="err" x1="684" y1="660" x2="466" y2="660"/>
+<text x="578" y="653" text-anchor="middle" class="m" font-size="12.5" font-weight="700" fill="#B91C1C">@ExceptionHandler</text>
+<rect x="40" y="646" width="420" height="34" rx="8" fill="#FEE2E2" stroke="#EF4444"/>
+<text x="56" y="668" class="m" font-size="13" font-weight="700" fill="#991B1B">400 → response.ok 아님 → catch → alert</text>
+<rect x="30" y="716" width="1320" height="36" rx="8" fill="#047857" fill-opacity="0.10"/>
+<text x="46" y="740" font-size="17" font-weight="700" fill="#047857">② 자동차 경로</text>
+<text x="170" y="740" class="m" font-size="14" fill="#047857">GET /api/route/car/path</text>
+<line class="req" x1="156" y1="796" x2="414" y2="796"/>
+<text x="285" y="787" text-anchor="middle" class="upm">GET /api/route/car/path</text>
+<text x="285" y="815" text-anchor="middle" class="dnm">?originLat=…&amp;originLng=…&amp;destLat=…&amp;destLng=…</text>
+<line class="req" x1="426" y1="850" x2="684" y2="850"/>
+<text x="555" y="841" text-anchor="middle" class="up">GET 은 CSRF 검사 없음</text>
+<text x="555" y="869" text-anchor="middle" class="dn">permitAll (로그인 불필요)</text>
+<line class="req" x1="696" y1="904" x2="954" y2="904"/>
+<text x="825" y="895" text-anchor="middle" class="upm">@RequestParam</text>
+<text x="825" y="923" text-anchor="middle" class="dn">"37.4979" (문자) → double</text>
+<line class="req" x1="966" y1="958" x2="1214" y2="958"/>
+<text x="1090" y="949" text-anchor="middle" class="upm">getCarRoute(…)</text>
+<text x="1090" y="977" text-anchor="middle" class="dn">카카오모빌리티 길찾기 호출</text>
+<line class="res" x1="1214" y1="1012" x2="966" y2="1012"/>
+<text x="1090" y="1003" text-anchor="middle" class="upm">CarRoute(seconds, path)</text>
+<text x="1090" y="1031" text-anchor="middle" class="dn">길찾기 실패면 seconds = -1</text>
+<line class="res" x1="954" y1="1058" x2="696" y2="1058"/>
+<text x="825" y="1049" text-anchor="middle" class="upm">return CarRoute</text>
+<text x="825" y="1077" text-anchor="middle" class="dn">record → 필드 이름 그대로 JSON</text>
+<line class="res" x1="684" y1="1112" x2="156" y2="1112"/>
+<text x="420" y="1103" text-anchor="middle" class="upm">200 OK + JSON</text>
+<text x="420" y="1131" text-anchor="middle" class="dn">참가자 수만큼 동시에 요청 (Promise.all)</text>
+<rect x="40" y="1140" width="560" height="34" rx="8" fill="#10B981"/>
+<text x="56" y="1162" class="m" font-size="13.5" font-weight="700" fill="#FFFFFF">seconds &lt; 0 → "경로 없음" · catch → "경로를 불러오지 못함"</text>
+<rect x="1380" y="178" width="390" height="150" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<text x="1396" y="204" class="jt" fill="#1D4ED8">요청 본문  (JS → 서버)</text>
+<text x="1396" y="228" class="json" xml:space="preserve">[</text>
+<text x="1396" y="246" class="json" xml:space="preserve">  { "participantName": "철수",</text>
+<text x="1396" y="264" class="json" xml:space="preserve">    "address": "강남역",</text>
+<text x="1396" y="282" class="json" xml:space="preserve">    "latitude": 37.4979, "longitude": 127.0276 },</text>
+<text x="1396" y="300" class="json" xml:space="preserve">  …  (2~5명)</text>
+<text x="1396" y="318" class="json" xml:space="preserve">]</text>
+<rect x="1380" y="342" width="390" height="214" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<text x="1396" y="368" class="jt" fill="#047857">응답 200  (서버 → JS)</text>
+<text x="1396" y="392" class="json" xml:space="preserve">{</text>
+<text x="1396" y="410" class="json" xml:space="preserve">  "meetingLatitude": 37.5283,</text>
+<text x="1396" y="428" class="json" xml:space="preserve">  "meetingLongitude": 126.9822,</text>
+<text x="1396" y="446" class="json" xml:space="preserve">  "adjusted": false,</text>
+<text x="1396" y="464" class="json" xml:space="preserve">  "averageLatitude": 37.5283,</text>
+<text x="1396" y="482" class="json" xml:space="preserve">  "averageLongitude": 126.9822,</text>
+<text x="1396" y="500" class="json" xml:space="preserve">  "anchorName": null,</text>
+<text x="1396" y="518" class="json" xml:space="preserve">  "anchorMissing": false</text>
+<text x="1396" y="536" class="json" xml:space="preserve">}</text>
+<rect x="1380" y="570" width="390" height="100" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+<text x="1396" y="596" class="jt" fill="#B91C1C">응답 400  (예외)</text>
+<text x="1396" y="620" class="json" xml:space="preserve">{ "message":</text>
+<text x="1396" y="638" class="json" xml:space="preserve">  "참가자는 2명 이상 5명 이하로 …" }</text>
+<rect x="1380" y="716" width="390" height="96" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<text x="1396" y="742" class="jt" fill="#1D4ED8">요청  (주소 뒤 ?파라미터, 본문 없음)</text>
+<text x="1396" y="766" class="json" xml:space="preserve">?originLat=37.4979&amp;originLng=127.0276</text>
+<text x="1396" y="784" class="json" xml:space="preserve">&amp;destLat=37.5172&amp;destLng=126.9781</text>
+<rect x="1380" y="826" width="390" height="160" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<text x="1396" y="852" class="jt" fill="#047857">응답 200  (서버 → JS)</text>
+<text x="1396" y="876" class="json" xml:space="preserve">{</text>
+<text x="1396" y="894" class="json" xml:space="preserve">  "seconds": 1260,</text>
+<text x="1396" y="912" class="json" xml:space="preserve">  "path": [ [37.4979, 127.0276],</text>
+<text x="1396" y="930" class="json" xml:space="preserve">            [37.4985, 127.0264], … ]</text>
+<text x="1396" y="948" class="json" xml:space="preserve">}</text>
+<text x="1396" y="966" class="json" xml:space="preserve"></text>
+<text x="1396" y="962" font-size="12.5" fill="#475569">path → 지도에 경로 선(Polyline)</text>
+<rect x="1380" y="1000" width="390" height="86" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+<text x="1396" y="1026" class="jt" fill="#B45309">응답 200  (길찾기 실패)</text>
+<text x="1396" y="1050" class="json" xml:space="preserve">{ "seconds": -1, "path": [] }</text>
+<text x="1396" y="1074" font-size="12.5" fill="#92400E">오류 코드가 아니라 값으로 실패를 알림</text>
+<rect x="40" y="1196" width="415" height="70" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+<text x="58" y="1224" font-size="15" font-weight="700" fill="#3B82F6">요청</text>
+<text x="58" y="1248" font-size="13" fill="#334155">JSON 본문(@RequestBody) 또는 ?파라미터(@RequestParam)</text>
+<rect x="475" y="1196" width="415" height="70" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<text x="493" y="1224" font-size="15" font-weight="700" fill="#64748B">변환</text>
+<text x="493" y="1248" font-size="13" fill="#334155">Jackson 이 JSON ↔ 자바 객체를 자동으로 바꿈</text>
+<rect x="910" y="1196" width="415" height="70" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+<text x="928" y="1224" font-size="15" font-weight="700" fill="#10B981">응답</text>
+<text x="928" y="1248" font-size="13" fill="#334155">@RestController → 화면 대신 데이터(JSON)</text>
+<rect x="1345" y="1196" width="415" height="70" rx="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="2"/>
+<text x="1363" y="1224" font-size="15" font-weight="700" fill="#EF4444">상태 코드</text>
+<text x="1363" y="1248" font-size="13" fill="#334155">200 성공 · 400 입력 오류 · 403 CSRF 없음</text>
+</svg>
