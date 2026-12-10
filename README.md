@@ -11,6 +11,16 @@ STS Export 로 제출한 프로젝트를 다른 PC 에서 그대로 실행하는
 STS → **File → Import → General → Existing Projects into Workspace** → `Select archive file` 에 제출한 압축 파일 선택 → Finish
 (압축을 먼저 풀었다면 **File → Import → Gradle → Existing Gradle Project** 로 그 폴더를 선택해도 됩니다.)
 
+**STS 인코딩 설정 (한글이 깨져 보이면 꼭)**
+
+모든 파일은 **UTF-8** 입니다. STS 기본값(한국어 Windows: 일반 파일 MS949, `.properties` ISO-8859-1)으로 열면 한글이 `ì¤ê°` 처럼 깨져 보입니다.
+
+1. **Window → Preferences → General → Workspace** → `Text file encoding` 을 **Other: UTF-8** → Apply
+2. **Window → Preferences → General → Content Types** → `Text → Java Properties File` 선택 → 아래 `Default encoding` 에 **UTF-8** 입력 → **Update** → Apply and Close
+3. 열려 있던 파일을 닫았다가 다시 엽니다.
+
+> 깨져 보이는 상태에서 **저장(Ctrl+S)하지 마세요.** 그때는 파일이 실제로 깨집니다.
+
 ### 2. DB 가져오기
 
 MySQL Workbench → **Server → Data Import** → **Import from Self-Contained File** → 프로젝트의 `db/where_we_meet.sql` 선택 → **Start Import**
@@ -65,6 +75,7 @@ STS **Boot Dashboard** 에서 `Where_We_Meet` 실행 → http://localhost:8080/w
 | 서버가 켜지다 `Communications link failure` 로 멈춤 | MySQL 서버가 꺼져 있음 → 켜기 (포트 3306) |
 | 화면은 뜨는데 지도가 안 보임 | 주소가 `localhost:8080` 인지 확인 (포트 변경 · IP 로 접속하면 안 됨) |
 | 가져온 데이터의 한글이 깨짐 | 2번을 `--default-character-set=utf8mb4` 로 다시 가져오기 |
+| STS 에서 파일의 한글이 `ì¤ê°` 처럼 깨져 보임 | 1번 아래의 **STS 인코딩 설정** 후 파일을 다시 열기 (파일은 정상, 깨진 채로 저장하지 않기) |
 | 프로필 사진이 기본 이미지로 보임 | 정상. 사진 파일은 DB 가 아니라 각 PC 의 업로드 폴더에 있어서 제출본에는 없습니다 |
 
 <details>
