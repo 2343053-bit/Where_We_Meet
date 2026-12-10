@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <style>
+    .m { font-family: Consolas,'Courier New',monospace; }
+    .a { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arr); }
+    .ad { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arr); stroke-dasharray: 6 4; }
+  </style>
+</defs>
+<rect width="1800" height="1320" fill="#FFFFFF"/>
+<text x="900" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#0F172A">게임 동작 구조</text>
+<text x="900" y="76" text-anchor="middle" font-size="16" fill="#475569">게이트(gameHub.js)가 이름 목록을 주고 → 게임이 화면을 그려 돌린 뒤 → 당첨 번호 하나만 돌려준다</text>
+<rect x="30" y="98" width="1740" height="166" rx="16" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="2"/>
+<text x="52" y="128" font-size="17" font-weight="700" fill="#0F766E">공통 생명주기</text>
+<text x="172" y="128" class="m" font-size="13.5" fill="#0F766E">game/gameHub.js ↔ games/*.js</text>
+<rect x="52" y="146" width="270" height="58" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+<text x="187" y="170" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#0F172A">startGame()</text>
+<text x="187" y="191" text-anchor="middle" font-size="12.5" fill="#475569">후보 수 검사 (2~8개)</text>
+<line class="a" x1="325" y1="175" x2="347" y2="175"/>
+<rect x="350" y="146" width="390" height="58" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="545" y="170" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#0F172A">game.mount(stage, names, onFinish)</text>
+<text x="545" y="191" text-anchor="middle" font-size="12.5" fill="#475569">빈 칸에 게임 화면 그리기</text>
+<line class="a" x1="743" y1="175" x2="765" y2="175"/>
+<rect x="768" y="146" width="310" height="58" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="923" y="170" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#0F172A">사용자 조작 · 애니메이션</text>
+<text x="923" y="191" text-anchor="middle" font-size="12.5" fill="#475569">돌리기 / 쪽지 고르기 / 경주</text>
+<line class="a" x1="1081" y1="175" x2="1103" y2="175"/>
+<rect x="1106" y="146" width="270" height="58" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="1241" y="170" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#0F172A">onFinish(당첨 번호)</text>
+<text x="1241" y="191" text-anchor="middle" font-size="12.5" fill="#475569">한 판에 딱 한 번</text>
+<line class="a" x1="1379" y1="175" x2="1401" y2="175"/>
+<rect x="1404" y="146" width="350" height="58" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+<text x="1579" y="170" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#0F172A">finishGame() → showResult()</text>
+<text x="1579" y="191" text-anchor="middle" font-size="12.5" fill="#475569">번호 검사 → 결과창 + 색종이</text>
+<text x="52" y="238" font-size="13.5" fill="#0F172A"><tspan font-weight="700" fill="#0F766E">정리</tspan>  탭 바꾸기 · 다시 하기 · 창 닫기 → <tspan class="m">stopGame()</tspan> → <tspan class="m">unmount()</tspan> : 타이머 · 애니메이션 취소, 칸 비우기      <tspan font-weight="700" fill="#0F766E">안전</tspan>  <tspan class="m">playId</tspan> 로 늦게 온 onFinish 무시 · mount 오류는 try 로 잡아 "게임을 시작하지 못했어요"</text>
+<text x="52" y="256" font-size="12" fill="#64748B">테두리 색: 청록 = 게이트(gameHub.js)  ·  회색 = 각 게임 파일</text>
+<rect x="30" y="284" width="563" height="936" rx="16" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+<text x="52" y="320" font-size="22" font-weight="700" fill="#E11D48">룰렛</text>
+<text x="110" y="320" class="m" font-size="14" fill="#E11D48">games/roulette.js</text>
+<rect x="48" y="334" width="527" height="32" rx="8" fill="#E11D48"/>
+<text x="62" y="355" font-size="14" font-weight="700" fill="#FFFFFF">당첨을 먼저 뽑고 → 그 칸에 멈추도록 돌린다</text>
+<rect x="48" y="382" width="527" height="202" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-opacity="0.5"/>
+<text x="64" y="406" font-size="14.5" font-weight="700" fill="#E11D48">구성 변수</text>
+<text x="64" y="432" class="m" font-size="13" font-weight="700" fill="#0F172A">SPINS = 6</text>
+<text x="320" y="432" font-size="12.5" fill="#475569">멈추기 전 도는 바퀴 수</text>
+<text x="64" y="454" class="m" font-size="13" font-weight="700" fill="#0F172A">SPIN_MS = 4500</text>
+<text x="320" y="454" font-size="12.5" fill="#475569">도는 시간 (CSS transition 과 같은 값)</text>
+<text x="64" y="476" class="m" font-size="13" font-weight="700" fill="#0F172A">FINISH_DELAY = 400</text>
+<text x="320" y="476" font-size="12.5" fill="#475569">멈춘 뒤 결과창까지 (ms)</text>
+<text x="64" y="498" class="m" font-size="13" font-weight="700" fill="#0F172A">COLORS[8]</text>
+<text x="320" y="498" font-size="12.5" fill="#475569">칸 색 (후보 최대 8개)</text>
+<text x="64" y="520" class="m" font-size="13" font-weight="700" fill="#0F172A">segment</text>
+<text x="320" y="520" font-size="12.5" fill="#475569">칸 하나의 각도 = 360 / 후보 수</text>
+<text x="64" y="542" class="m" font-size="13" font-weight="700" fill="#0F172A">timers[]</text>
+<text x="320" y="542" font-size="12.5" fill="#475569">unmount 때 취소할 타이머</text>
+<text x="52" y="616" font-size="14.5" font-weight="700" fill="#E11D48">흐름</text>
+<rect x="48" y="628" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.6"/>
+<circle cx="72" cy="657" r="13" fill="#E11D48"/>
+<text x="72" y="662" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="96" y="652" font-size="14.5" font-weight="700" fill="#0F172A">원판 만들기</text>
+<text x="96" y="673" font-size="12.5" fill="#475569">buildGradient 로 칸 칠하기 · 이름표를 칸 가운데 각도로</text>
+<line class="a" x1="72" y1="688" x2="72" y2="704"/>
+<rect x="48" y="706" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.6"/>
+<circle cx="72" cy="735" r="13" fill="#E11D48"/>
+<text x="72" y="740" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="96" y="730" font-size="14.5" font-weight="700" fill="#0F172A">[돌리기] 클릭 → 당첨 먼저 뽑기</text>
+<text x="96" y="751" font-size="12.5" fill="#475569">winnerIndex = random() · 버튼 잠금 (한 판 한 번)</text>
+<line class="a" x1="72" y1="766" x2="72" y2="782"/>
+<rect x="48" y="784" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.6"/>
+<circle cx="72" cy="813" r="13" fill="#E11D48"/>
+<text x="72" y="818" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="96" y="808" font-size="14.5" font-weight="700" fill="#0F172A">멈출 각도 계산</text>
+<text x="96" y="829" font-size="12.5" fill="#475569">360 × SPINS + (360 − 칸 가운데) + jitter</text>
+<line class="a" x1="72" y1="844" x2="72" y2="860"/>
+<rect x="48" y="862" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.6"/>
+<circle cx="72" cy="891" r="13" fill="#E11D48"/>
+<text x="72" y="896" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="96" y="886" font-size="14.5" font-weight="700" fill="#0F172A">CSS 가 감속 회전</text>
+<text x="96" y="907" font-size="12.5" fill="#475569">transform: rotate(…) · SPIN_MS 만큼 기다림</text>
+<line class="a" x1="72" y1="922" x2="72" y2="938"/>
+<rect x="48" y="940" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.6"/>
+<circle cx="72" cy="969" r="13" fill="#E11D48"/>
+<text x="72" y="974" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">5</text>
+<text x="96" y="964" font-size="14.5" font-weight="700" fill="#0F172A">당첨 칸 강조 → onFinish</text>
+<text x="96" y="985" font-size="12.5" fill="#475569">FINISH_DELAY(0.4초) 뒤 당첨 번호 전달</text>
+<text x="567" y="1018" text-anchor="end" class="m" font-size="12.5" font-weight="700" fill="#0D9488">→ gameHub.finishGame(번호)</text>
+<rect x="48" y="1032" width="527" height="176" rx="10" fill="#FFE4E6"/>
+<text x="64" y="1056" font-size="14.5" font-weight="700" fill="#E11D48">함수</text>
+<text x="64" y="1082" class="m" font-size="13" font-weight="700" fill="#0F172A">mount</text>
+<text x="320" y="1082" font-size="12.5" fill="#334155">원판 · 이름표 · [돌리기] 만들기</text>
+<text x="64" y="1104" class="m" font-size="13" font-weight="700" fill="#0F172A">buildGradient</text>
+<text x="320" y="1104" font-size="12.5" fill="#334155">conic-gradient 로 칸 칠하기</text>
+<text x="64" y="1126" class="m" font-size="13" font-weight="700" fill="#0F172A">prefersReducedMotion</text>
+<text x="320" y="1126" font-size="12.5" fill="#334155">동작 줄이기 → 바로 멈춤</text>
+<text x="64" y="1148" class="m" font-size="13" font-weight="700" fill="#0F172A">later</text>
+<text x="320" y="1148" font-size="12.5" fill="#334155">setTimeout 등록 (timers 에 모음)</text>
+<text x="64" y="1170" class="m" font-size="13" font-weight="700" fill="#0F172A">unmount</text>
+<text x="320" y="1170" font-size="12.5" fill="#334155">타이머 취소 · 칸 비우기</text>
+<rect x="618" y="284" width="563" height="936" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="640" y="320" font-size="22" font-weight="700" fill="#D97706">제비뽑기</text>
+<text x="742" y="320" class="m" font-size="14" fill="#D97706">games/lottery.js</text>
+<rect x="636" y="334" width="527" height="32" rx="8" fill="#D97706"/>
+<text x="650" y="355" font-size="14" font-weight="700" fill="#FFFFFF">이름을 미리 섞어 두고 → 사용자가 고른 쪽지가 당첨</text>
+<rect x="636" y="382" width="527" height="202" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-opacity="0.5"/>
+<text x="652" y="406" font-size="14.5" font-weight="700" fill="#D97706">구성 변수</text>
+<text x="652" y="432" class="m" font-size="13" font-weight="700" fill="#0F172A">REVEAL_OTHERS_DELAY = 700</text>
+<text x="908" y="432" font-size="12.5" fill="#475569">나머지 쪽지 펼치기까지 (ms)</text>
+<text x="652" y="454" class="m" font-size="13" font-weight="700" fill="#0F172A">FINISH_DELAY = 1200</text>
+<text x="908" y="454" font-size="12.5" fill="#475569">결과창까지 (이름 읽을 틈)</text>
+<text x="652" y="476" class="m" font-size="13" font-weight="700" fill="#0F172A">order[]</text>
+<text x="908" y="476" font-size="12.5" fill="#475569">쪽지 k 번 = names[order[k]]</text>
+<text x="652" y="498" class="m" font-size="13" font-weight="700" fill="#0F172A">slips[]</text>
+<text x="908" y="498" font-size="12.5" fill="#475569">깔린 쪽지 버튼들</text>
+<text x="652" y="520" class="m" font-size="13" font-weight="700" fill="#0F172A">timers[]</text>
+<text x="908" y="520" font-size="12.5" fill="#475569">unmount 때 취소할 타이머</text>
+<text x="640" y="616" font-size="14.5" font-weight="700" fill="#D97706">흐름</text>
+<rect x="636" y="628" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<circle cx="660" cy="657" r="13" fill="#D97706"/>
+<text x="660" y="662" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="684" y="652" font-size="14.5" font-weight="700" fill="#0F172A">이름 순서 섞기</text>
+<text x="684" y="673" font-size="12.5" fill="#475569">order = shuffledIndexes(n)  (피셔-예이츠)</text>
+<line class="a" x1="660" y1="688" x2="660" y2="704"/>
+<rect x="636" y="706" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<circle cx="660" cy="735" r="13" fill="#D97706"/>
+<text x="660" y="740" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="684" y="730" font-size="14.5" font-weight="700" fill="#0F172A">쪽지 깔기</text>
+<text x="684" y="751" font-size="12.5" fill="#475569">createSlip × n · 무작위 기울기 · 0.06초 간격</text>
+<line class="a" x1="660" y1="766" x2="660" y2="782"/>
+<rect x="636" y="784" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<circle cx="660" cy="813" r="13" fill="#D97706"/>
+<text x="660" y="818" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="684" y="808" font-size="14.5" font-weight="700" fill="#0F172A">쪽지 클릭 (판에 한 번만 연결)</text>
+<text x="684" y="829" font-size="12.5" fill="#475569">이벤트 위임 · is-done 이면 무시 → 하나만</text>
+<line class="a" x1="660" y1="844" x2="660" y2="860"/>
+<rect x="636" y="862" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<circle cx="660" cy="891" r="13" fill="#D97706"/>
+<text x="660" y="896" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="684" y="886" font-size="14.5" font-weight="700" fill="#0F172A">당첨 = order[쪽지 번호]</text>
+<text x="684" y="907" font-size="12.5" fill="#475569">고른 쪽지 펼침 · 0.7초 뒤 나머지도 흐리게</text>
+<line class="a" x1="660" y1="922" x2="660" y2="938"/>
+<rect x="636" y="940" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+<circle cx="660" cy="969" r="13" fill="#D97706"/>
+<text x="660" y="974" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">5</text>
+<text x="684" y="964" font-size="14.5" font-weight="700" fill="#0F172A">onFinish</text>
+<text x="684" y="985" font-size="12.5" fill="#475569">FINISH_DELAY(1.2초) 뒤 당첨 번호 전달</text>
+<text x="1155" y="1018" text-anchor="end" class="m" font-size="12.5" font-weight="700" fill="#0D9488">→ gameHub.finishGame(번호)</text>
+<rect x="636" y="1032" width="527" height="176" rx="10" fill="#FEF3C7"/>
+<text x="652" y="1056" font-size="14.5" font-weight="700" fill="#D97706">함수</text>
+<text x="652" y="1082" class="m" font-size="13" font-weight="700" fill="#0F172A">mount</text>
+<text x="908" y="1082" font-size="12.5" fill="#334155">섞기 · 쪽지 깔기 · 클릭 처리</text>
+<text x="652" y="1104" class="m" font-size="13" font-weight="700" fill="#0F172A">shuffledIndexes</text>
+<text x="908" y="1104" font-size="12.5" fill="#334155">피셔-예이츠 셔플 (모든 순서 같은 확률)</text>
+<text x="652" y="1126" class="m" font-size="13" font-weight="700" fill="#0F172A">createSlip</text>
+<text x="908" y="1126" font-size="12.5" fill="#334155">접힌 쪽지 DOM (덮개 · ? · 이름)</text>
+<text x="652" y="1148" class="m" font-size="13" font-weight="700" fill="#0F172A">later</text>
+<text x="908" y="1148" font-size="12.5" fill="#334155">setTimeout 등록 (timers 에 모음)</text>
+<text x="652" y="1170" class="m" font-size="13" font-weight="700" fill="#0F172A">unmount</text>
+<text x="908" y="1170" font-size="12.5" fill="#334155">타이머 취소 · 칸 비우기</text>
+<rect x="1206" y="284" width="563" height="936" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1228" y="320" font-size="22" font-weight="700" fill="#4F46E5">마블 룰렛</text>
+<text x="1352" y="320" class="m" font-size="14" fill="#4F46E5">games/marble.js</text>
+<rect x="1224" y="334" width="527" height="32" rx="8" fill="#4F46E5"/>
+<text x="1238" y="355" font-size="14" font-weight="700" fill="#FFFFFF">미리 정하지 않음 → 물리엔진(matter.js) 결과가 곧 당첨</text>
+<rect x="1224" y="382" width="527" height="202" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-opacity="0.5"/>
+<text x="1240" y="406" font-size="14.5" font-weight="700" fill="#4F46E5">구성 변수</text>
+<text x="1240" y="432" class="m" font-size="13" font-weight="700" fill="#0F172A">TRACK · FINISH_Y = 2900</text>
+<text x="1496" y="432" font-size="12.5" fill="#475569">수로 모양 [y, 가운데 x, 반폭] · 결승선</text>
+<text x="1240" y="454" class="m" font-size="13" font-weight="700" fill="#0F172A">GRAVITY_SCALE · AIR_FRICTION</text>
+<text x="1496" y="454" font-size="12.5" fill="#475569">느린 중력 + 공기 저항 (평균 18초)</text>
+<text x="1240" y="476" class="m" font-size="13" font-weight="700" fill="#0F172A">WALL_T = 16</text>
+<text x="1496" y="476" font-size="12.5" fill="#475569">두꺼운 벽 판정 (구슬 뚫림 방지)</text>
+<text x="1240" y="498" class="m" font-size="13" font-weight="700" fill="#0F172A">STEP_MS = 1000 / 60</text>
+<text x="1496" y="498" font-size="12.5" fill="#475569">고정 계산 간격 (주사율과 무관)</text>
+<text x="1240" y="520" class="m" font-size="13" font-weight="700" fill="#0F172A">TIME_LIMIT_MS · STUCK_MS</text>
+<text x="1496" y="520" font-size="12.5" fill="#475569">1분 제한 · 2초 멈춘 구슬 튕기기</text>
+<text x="1240" y="542" class="m" font-size="13" font-weight="700" fill="#0F172A">engine · rafId · timers</text>
+<text x="1496" y="542" font-size="12.5" fill="#475569">unmount 때 정리</text>
+<text x="1240" y="564" class="m" font-size="13" font-weight="700" fill="#0F172A">finished[] · winnerIndex</text>
+<text x="1496" y="564" font-size="12.5" fill="#475569">도착 순서 · 당첨 (-1 = 아직)</text>
+<text x="1228" y="616" font-size="14.5" font-weight="700" fill="#4F46E5">흐름</text>
+<rect x="1224" y="628" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+<circle cx="1248" cy="657" r="13" fill="#4F46E5"/>
+<text x="1248" y="662" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="1272" y="652" font-size="14.5" font-weight="700" fill="#0F172A">엔진 · 코스 · 구슬 · 출발 문</text>
+<text x="1272" y="673" font-size="12.5" fill="#475569">buildCourse(좌우 무작위) · createMarbles(자리 섞기)</text>
+<line class="a" x1="1248" y1="688" x2="1248" y2="704"/>
+<rect x="1224" y="706" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+<circle cx="1248" cy="735" r="13" fill="#4F46E5"/>
+<text x="1248" y="740" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="1272" y="730" font-size="14.5" font-weight="700" fill="#0F172A">[경주 시작] → 3 · 2 · 1</text>
+<text x="1272" y="751" font-size="12.5" fill="#475569">openGate(): 문을 지우면 구슬이 떨어짐</text>
+<line class="a" x1="1248" y1="766" x2="1248" y2="782"/>
+<rect x="1224" y="784" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+<circle cx="1248" cy="813" r="13" fill="#4F46E5"/>
+<text x="1248" y="818" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="1272" y="808" font-size="14.5" font-weight="700" fill="#0F172A">frame() 반복 (requestAnimationFrame)</text>
+<text x="1272" y="829" font-size="12.5" fill="#475569">step() × 밀린 시간 → 순위표 → 카메라 → draw</text>
+<line class="a" x1="1248" y1="844" x2="1248" y2="860"/>
+<rect x="1224" y="862" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+<circle cx="1248" cy="891" r="13" fill="#4F46E5"/>
+<text x="1248" y="896" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="1272" y="886" font-size="14.5" font-weight="700" fill="#0F172A">checkFinish()</text>
+<text x="1272" y="907" font-size="12.5" fill="#475569">FINISH_Y 를 넘은 순서 기록 · 첫 구슬 = 당첨</text>
+<line class="a" x1="1248" y1="922" x2="1248" y2="938"/>
+<rect x="1224" y="940" width="527" height="58" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+<circle cx="1248" cy="969" r="13" fill="#4F46E5"/>
+<text x="1248" y="974" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">5</text>
+<text x="1272" y="964" font-size="14.5" font-weight="700" fill="#0F172A">declareWinner → onFinish</text>
+<text x="1272" y="985" font-size="12.5" fill="#475569">0.9초 뒤 · 1분 지나면 timeUp: 가장 아래 구슬</text>
+<rect x="1637" y="796" width="96" height="24" rx="12" fill="#E0E7FF"/>
+<text x="1685" y="813" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4F46E5">↻ 매 프레임</text>
+<text x="1743" y="1018" text-anchor="end" class="m" font-size="12.5" font-weight="700" fill="#0D9488">→ gameHub.finishGame(번호)</text>
+<rect x="1224" y="1032" width="527" height="176" rx="10" fill="#E0E7FF"/>
+<text x="1240" y="1056" font-size="14.5" font-weight="700" fill="#4F46E5">함수</text>
+<text x="1240" y="1082" class="m" font-size="13" font-weight="700" fill="#0F172A">buildCourse · addWall</text>
+<text x="1496" y="1082" font-size="12.5" fill="#334155">코스 벽 · 장애물</text>
+<text x="1240" y="1104" class="m" font-size="13" font-weight="700" fill="#0F172A">createMarbles</text>
+<text x="1496" y="1104" font-size="12.5" fill="#334155">구슬 생성 (출발 자리 섞기)</text>
+<text x="1240" y="1126" class="m" font-size="13" font-weight="700" fill="#0F172A">step · frame</text>
+<text x="1496" y="1126" font-size="12.5" fill="#334155">물리 계산 1회 · 화면 1프레임</text>
+<text x="1240" y="1148" class="m" font-size="13" font-weight="700" fill="#0F172A">checkFinish · declareWinner</text>
+<text x="1496" y="1148" font-size="12.5" fill="#334155">도착 기록 · 당첨 발표</text>
+<text x="1240" y="1170" class="m" font-size="13" font-weight="700" fill="#0F172A">nudgeStuckMarbles · timeUp</text>
+<text x="1496" y="1170" font-size="12.5" fill="#334155">안전장치 (끼임 · 시간 초과)</text>
+<text x="1240" y="1192" class="m" font-size="13" font-weight="700" fill="#0F172A">unmount</text>
+<text x="1496" y="1192" font-size="12.5" fill="#334155">rAF · 타이머 취소 · 엔진 비우기</text>
+<rect x="30" y="1232" width="566.6666666666666" height="70" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+<text x="48" y="1260" font-size="15" font-weight="700" fill="#0F172A">타이머를 모아 두고 한꺼번에 취소</text>
+<text x="48" y="1284" font-size="12.5" fill="#475569">later() → timers[] · unmount 에서 clearTimeout / cancelAnimationFrame</text>
+<rect x="616.6666666666666" y="1232" width="566.6666666666666" height="70" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+<text x="634.6666666666666" y="1260" font-size="15" font-weight="700" fill="#0F172A">"동작 줄이기" 설정 존중</text>
+<text x="634.6666666666666" y="1284" font-size="12.5" fill="#475569">룰렛은 바로 멈춤 · 마블은 화면 없이 결과까지 한 번에 계산</text>
+<rect x="1203.3333333333333" y="1232" width="566.6666666666666" height="70" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+<text x="1221.3333333333333" y="1260" font-size="15" font-weight="700" fill="#0F172A">이름은 textContent 로만</text>
+<text x="1221.3333333333333" y="1284" font-size="12.5" fill="#475569">장소 이름에 &lt; &gt; 가 있어도 안전 (XSS 방지)</text>
+</svg>
