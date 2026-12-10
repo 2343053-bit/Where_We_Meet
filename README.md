@@ -1,5 +1,88 @@
 # 어디서 만날래? (Where We Meet)
 
+## 제출본 실행 방법 (먼저 읽어 주세요)
+
+STS Export 로 제출한 프로젝트를 다른 PC 에서 그대로 실행하는 순서입니다. DB 데이터(등록된 주요 거점, 테스트 회원·친구 관계)는 `db/where_we_meet.sql` 에 들어 있습니다.
+
+**필요한 것**: JDK 17 · MySQL 8.0 (+ MySQL Workbench) · STS · 인터넷 연결 (카카오 지도 · 길찾기 API)
+
+### 1. 프로젝트 가져오기
+
+STS → **File → Import → General → Existing Projects into Workspace** → `Select archive file` 에 제출한 압축 파일 선택 → Finish
+(압축을 먼저 풀었다면 **File → Import → Gradle → Existing Gradle Project** 로 그 폴더를 선택해도 됩니다.)
+
+### 2. DB 가져오기
+
+MySQL Workbench → **Server → Data Import** → **Import from Self-Contained File** → 프로젝트의 `db/where_we_meet.sql` 선택 → **Start Import**
+
+명령줄로 할 때 (프로젝트 폴더에서, cmd · PowerShell 둘 다 됨):
+
+```
+mysql -u root -p --default-character-set=utf8mb4 -e "source db/where_we_meet.sql"
+```
+
+- `mysql` 을 찾을 수 없다고 나오면 `mysql` 자리에 전체 경로를 씁니다. cmd 는 `"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"`, PowerShell 은 앞에 `&` 를 붙여 `& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"`
+- `root` 가 아닌 계정을 쓰면 `-u` 뒤를 바꿉니다.
+
+`where_we_meet` 데이터베이스와 테이블·데이터(관리자 계정 포함)가 함께 만들어집니다. (이미 있으면 덮어씁니다)
+
+### 3. 설정 파일 수정
+
+`src/main/resources/application-secret.properties` 에서 **아래 두 줄만** 이 PC 의 MySQL 계정으로 바꿉니다. 카카오 API 키는 그대로 둡니다.
+
+```properties
+spring.datasource.username=MySQL_아이디
+spring.datasource.password=MySQL_비밀번호
+```
+
+`resource_path` 는 프로필 사진을 저장할 폴더입니다. 폴더가 없으면 서버가 켜질 때 자동으로 만듭니다. (이 PC 에 없는 드라이브를 가리키면 그 경로만 바꿉니다)
+
+### 4. 실행
+
+STS **Boot Dashboard** 에서 `Where_We_Meet` 실행 → http://localhost:8080/where-we-meet 접속
+
+> 포트는 **8080 그대로** 써야 합니다. 카카오 지도 키에 `http://localhost:8080` 이 등록되어 있어서, 포트를 바꾸면 지도가 뜨지 않습니다.
+
+### 5. 테스트 계정
+
+| 구분 | 아이디 | 비밀번호 | 비고 |
+| --- | --- | --- | --- |
+| 관리자 | `admin` | `<<비밀번호 입력>>` | 상단 메뉴의 "관리자" → 회원 관리 · 주요 거점 관리 |
+
+비밀번호는 DB 에 암호화(BCrypt)되어 있어서 DB 를 열어 봐도 알 수 없습니다. 위 표의 값으로 로그인합니다. 새로 회원가입해서 써도 됩니다.
+
+### 실행이 안 될 때
+
+| 증상 | 원인 · 해결 |
+| --- | --- |
+| 서버가 켜지다 `Access denied for user` 로 멈춤 | 3번의 MySQL 아이디·비밀번호 확인 |
+| 서버가 켜지다 `Communications link failure` 로 멈춤 | MySQL 서버가 꺼져 있음 → 켜기 (포트 3306) |
+| 화면은 뜨는데 지도가 안 보임 | 주소가 `localhost:8080` 인지 확인 (포트 변경 · IP 로 접속하면 안 됨) |
+| 가져온 데이터의 한글이 깨짐 | 2번을 `--default-character-set=utf8mb4` 로 다시 가져오기 |
+| 프로필 사진이 기본 이미지로 보임 | 정상. 사진 파일은 DB 가 아니라 각 PC 의 업로드 폴더에 있어서 제출본에는 없습니다 |
+
+<details>
+<summary>제출 전 준비 (팀원용) · DB 내보내기</summary>
+
+프로젝트 폴더 **안**에 dump 파일을 만들어야 STS Export 에 함께 들어갑니다. PowerShell 에서:
+
+```powershell
+mkdir db -Force
+& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" -u root -p `
+  --databases where_we_meet --default-character-set=utf8mb4 --no-tablespaces `
+  --result-file="db\where_we_meet.sql"
+```
+
+- `>` 로 저장하지 않습니다. (Windows PowerShell 5.1 은 UTF-16 으로 저장해서 가져오기가 실패합니다)
+- Workbench 로 할 때: **Server → Data Export** → `where_we_meet` 선택 → **Export to Self-Contained File** → `Include Create Schema` 체크
+- 내보내기 전에 member 테이블에 실제 개인정보(이메일 · 전화번호 · 주소)가 없는지 확인합니다.
+- `application-secret.properties` 는 `.gitignore` 대상이지만, STS Export 에는 들어갑니다. 제출본에 들어 있는지 확인합니다.
+- 5번 표의 관리자 비밀번호를 채웁니다.
+
+</details>
+
+---
+
 서로 다른 곳에서 출발하는 2~5명이 **이동 부담을 공평하게 나눌 수 있는 만남 장소**를 추천하는 지도 기반 웹 서비스입니다.
 
 > 2026년 2학기 웹프로그래밍 기말 프로젝트 · 처음 기획은 [`프로젝트_제안서.pdf`](./프로젝트_제안서.pdf) 참고
@@ -66,7 +149,9 @@ src/main/resources
 
 자세한 구조와 규칙은 [문서](#문서)를 봅니다.
 
-## 실행 방법
+## 개발 환경 실행 방법 (팀원용)
+
+GitHub 에서 받아 개발할 때의 순서입니다. 제출본을 실행할 때는 [맨 위의 제출본 실행 방법](#제출본-실행-방법-먼저-읽어-주세요)을 봅니다.
 
 ### 1. 클론
 
